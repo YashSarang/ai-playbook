@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "goldfish": {
+      "args": [],
+      "command": "/Applications/Goldfish.app/Contents/MacOS/goldfish-mcp",
+      "env": {},
+      "type": "stdio"
+    },
+    "linkedin": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--with",
+        "fastmcp<4",
+        "mcp-server-linkedin@latest"
+      ],
+      "env": {
+        "UV_HTTP_TIMEOUT": "<redacted>"
+      }
+    },
+    "codebase-memory-mcp": {
+      "command": "~/.local/bin/codebase-memory-mcp",
+      "args": []
+    },
+    "swiggy-dineout": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/dineout"
+    },
+    "swiggy-food": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/food"
+    },
+    "swiggy-instamart": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/im"
+    },
+    "swiggy-scenes": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/scenes"
+    },
+    "firecrawl": {
+      "type": "http",
+      "url": "https://mcp.firecrawl.dev/v2/mcp"
+    }
+  }
+}

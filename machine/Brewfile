@@ -1,0 +1,18 @@
+# Curated install list for a new Mac: `brew bundle --file=machine/Brewfile`
+# What's actually installed on a machine is snapshotted by capture.sh in
+# inventory/captured/<host>/Brewfile. Reconcile the two when you update.
+
+# CLI
+brew "rtk"       # Rust Token Killer: cuts command-output tokens for agents (rtk-ai/rtk)
+brew "node"      # needed by ponytail's Claude Code hooks (and npx-based MCP servers)
+brew "git-lfs"   # ~/.gitconfig has the LFS filter set to required
+brew "gh"        # GitHub CLI: lets agents push this repo (`gh auth login` once)
+
+# Apps
+cask "claude"            # Claude desktop
+cask "google-chrome"
+cask "github"            # GitHub Desktop
+cask "obsidian"
+cask "openvpn-connect"   # VPN client (profiles stay in the password manager)
+cask "anydesk"
+cask "discord"

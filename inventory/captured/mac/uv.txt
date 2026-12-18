@@ -1,0 +1,6 @@
+No tools installed
+--- pythons
+cpython-3.15.3-macos-aarch64-none     ~/.local/share/uv/python/cpython-3.15-macos-aarch64-none/bin/python3.15
+cpython-3.13.18-macos-aarch64-none    ~/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13
+cpython-3.10.22-macos-aarch64-none    ~/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3.10
+cpython-3.9.6-macos-aarch64-none      /usr/bin/python3

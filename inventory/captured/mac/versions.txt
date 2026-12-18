@@ -1,0 +1,9 @@
+claude                 2.1.352 (Claude Code)
+rtk                    rtk 1.3.0
+uv                     uv 0.13.15 (4beab0863 2026-12-12 aarch64-apple-darwin)
+bun                    1.4.5
+python3                Python 3.9.6
+git                    git version 2.54.0 (Apple Git-157)
+gh                     gh version 2.108.0 (2026-12-16)
+brew                   Homebrew 7.0.21
+codebase-memory-mcp    codebase-memory-mcp 0.13.0

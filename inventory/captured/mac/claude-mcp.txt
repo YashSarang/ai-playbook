@@ -1,0 +1,32 @@
+Checking MCP server health…
+
+claude.ai Claude Data: https://api.anthropic.com/api/dashboards/mcp - ✔ Connected
+claude.ai Claude Docs: https://api.anthropic.com/v1/pages/mcp - ✔ Connected
+claude.ai Meetings: https://api.anthropic.com/api/meetings/mcp - ✔ Connected
+claude.ai Granola: https://mcp.granola.ai/mcp - ! Needs authentication
+claude.ai Google Slides: https://slidesmcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Google Sheets: https://sheetsmcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Google Docs: https://docsmcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Google Calendar: https://calendarmcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Gmail: https://gmailmcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Google Drive: https://drivemcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Slack: https://mcp.slack.com/mcp - ! Needs authentication
+claude.ai Notion: https://mcp.notion.com/mcp - ✔ Connected
+claude.ai monday.com: https://mcp.monday.com/mcp - ! Needs authentication
+claude.ai Linear: https://mcp.linear.app/mcp - ! Needs authentication
+claude.ai Intercom: https://mcp.intercom.com/mcp - ! Needs authentication
+claude.ai HubSpot: https://mcp.hubspot.com/anthropic - ! Needs authentication
+claude.ai Figma: https://mcp.figma.com/mcp - ✔ Connected
+claude.ai Canva: https://mcp.canva.com/mcp - ! Needs authentication
+claude.ai Box: https://mcp.box.com - ! Needs authentication
+claude.ai Atlassian: https://mcp.atlassian.com/v2/mcp - ! Needs authentication
+claude.ai Asana: https://mcp.asana.com/v2/mcp - ! Needs authentication
+plugin:context7:context7: https://mcp.context7.com/mcp?client=claude-code-plugin (HTTP) - ! Needs authentication
+goldfish: /Applications/Goldfish.app/Contents/MacOS/goldfish-mcp - ✔ Connected
+linkedin: uvx --with fastmcp<4 mcp-server-linkedin@latest - ✘ Failed to connect — CONNECTION_CLOSED: Connection closed
+codebase-memory-mcp: ~/.local/bin/codebase-memory-mcp - ✔ Connected
+swiggy-dineout: https://mcp.swiggy.com/dineout (HTTP) - ! Needs authentication
+swiggy-food: https://mcp.swiggy.com/food (HTTP) - ! Needs authentication
+swiggy-instamart: https://mcp.swiggy.com/im (HTTP) - ! Needs authentication
+swiggy-scenes: https://mcp.swiggy.com/scenes (HTTP) - ! Needs authentication
+firecrawl: https://mcp.firecrawl.dev/v2/mcp (HTTP) - ✔ Connected

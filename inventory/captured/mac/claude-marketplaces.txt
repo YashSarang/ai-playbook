@@ -1,0 +1,14 @@
+Configured marketplaces:
+
+  ❯ anthropic-plugin-directory
+    Source: Built in (Anthropic Directory)
+
+  ❯ claude-plugins-official
+    Source: GitHub (anthropics/claude-plugins-official)
+
+  ❯ caveman
+    Source: GitHub (JuliusBrussee/caveman)
+
+  ❯ ponytail
+    Source: GitHub (DietrichGebert/ponytail)
+

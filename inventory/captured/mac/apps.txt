@@ -1,0 +1,25 @@
+Antigravity IDE.app
+AnyDesk.app
+Claude Duet.app
+Claude.app
+Discord.app
+Epic Games Launcher.app
+GarageBand.app
+GitHub Desktop.app
+Goldfish.app
+Google Chrome.app
+Granola.app
+Keynote Creator Studio.app
+Numbers Creator Studio.app
+Obsidian.app
+OpenVPN Connect
+OpenVPN Connect.app
+Pages Creator Studio.app
+Safari.app
+Steam.app
+Utilities
+Vorssaint.app
+Wispr Flow.app
+--- ~/Applications
+Chrome Apps.localized
+Claude Code URL Handler.app

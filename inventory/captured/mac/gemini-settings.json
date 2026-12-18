@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "goldfish": {
+      "args": [],
+      "command": "/Applications/Goldfish.app/Contents/MacOS/goldfish-mcp",
+      "env": {},
+      "type": "stdio"
+    }
+  }
+}

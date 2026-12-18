@@ -1,0 +1,82 @@
+Installed plugins:
+
+  ❯ caveman@caveman
+    Version: 5.1.0
+    Scope: user
+    Status: ✔ enabled
+    Note: The packages it lists were not installed, because it uses a yarn or pnpm lockfile, which plugin installs do not support
+
+  ❯ claude-md-management@claude-plugins-official
+    Version: 1.0.0
+    Scope: user
+    Status: ✔ enabled
+
+  ❯ code-review@claude-plugins-official
+    Version: 1.0.1
+    Scope: user
+    Status: ✔ enabled
+
+  ❯ code-simplifier@claude-plugins-official
+    Version: 1.0.0
+    Scope: user
+    Status: ✔ enabled
+
+  ❯ context7@claude-plugins-official
+    Version: 03ee161f621d
+    Scope: user
+    Status: ✔ enabled
+
+  ❯ frontend-design@claude-plugins-official
+    Version: 1.1.1
+    Scope: user
+    Status: ✔ enabled
+
+  ❯ github@claude-plugins-official
+    Version: 03ee161f621d
+    Scope: user
+    Status: ✘ disabled
+
+  ❯ playwright@claude-plugins-official
+    Version: 03ee161f621d
+    Scope: user
+    Status: ✘ disabled
+
+  ❯ ponytail@ponytail
+    Version: 5.4.0
+    Scope: user
+    Status: ✔ enabled
+
+  ❯ skill-creator@claude-plugins-official
+    Version: 03ee161f621d
+    Scope: user
+    Status: ✔ enabled
+
+Built-in plugins:
+
+  ❯ cc-plugin-agents-md@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-flag-gate@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-flag@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-plugin-authoring@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-privacy@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-sec-default@builtin
+    Status: ✔ enabled · required by your org
+
+  ❯ cc-plugin-telemetry@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-verbs@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-you-should-know@builtin
+    Status: ✘ disabled
+

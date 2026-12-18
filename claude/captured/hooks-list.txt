@@ -1,0 +1,3 @@
+cbm-code-discovery-gate
+cbm-session-reminder
+cbm-subagent-reminder

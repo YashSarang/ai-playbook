@@ -1,0 +1,5 @@
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+arch: arm64
+captured: 2026-12-18 20:56 IST

@@ -1,0 +1,26 @@
+# Secrets: never commit
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.ovpn
+id_rsa*
+id_ed25519*
+*credential*
+*api-token*
+
+# Copies of claude.ai skills/plugins that Claude re-downloads (not ours to store)
+**/synced/
+
+# Data never belongs here
+data/
+client-data/
+*.xlsx
+*.csv
+*.db
+*.sqlite
+
+# System files
+.DS_Store
+Thumbs.db

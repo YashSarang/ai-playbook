@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Block commits that contain secrets or personal data (this repo is public).
+# Enable once per clone: git config core.hooksPath scripts/hooks   (install.sh does it)
+root="$(git rev-parse --show-toplevel)"
+if ! python3 "$root/scripts/redact.py" scan "$root"; then
+  echo "pre-commit: fix the lines above (or run capture.sh again) before committing." >&2
+  exit 1
+fi

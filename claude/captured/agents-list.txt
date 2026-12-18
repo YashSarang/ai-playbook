@@ -1,0 +1,3 @@
+codebase-memory-auditor.md
+codebase-memory-scout.md
+codebase-memory.md

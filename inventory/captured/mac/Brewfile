@@ -1,0 +1,4 @@
+# GitHub command-line tool
+brew "gh"
+# CLI proxy to minimize LLM token consumption
+brew "rtk"

@@ -1,0 +1,9 @@
+cardboard
+codebase-memory
+goldfish
+knowledge-capture
+meeting-intelligence
+prompt-master
+remotion-motion-graphics
+research-documentation
+spec-to-implementation

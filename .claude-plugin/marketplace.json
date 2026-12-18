@@ -1,0 +1,14 @@
+{
+  "name": "ai-playbook",
+  "owner": { "name": "Yash Sarang" },
+  "metadata": { "description": "Yash's own Claude plugins from the ai-playbook repo." },
+  "plugins": [
+    {
+      "name": "knowledge-graph",
+      "source": "./plugins/knowledge-graph",
+      "description": "Set up and maintain a KnowledgeGraph/ context cache in any repo, plus token-efficiency rules for agents.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

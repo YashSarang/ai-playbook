@@ -1,0 +1,7 @@
+{
+  "name": "knowledge-graph",
+  "version": "1.0.0",
+  "description": "Set up and maintain a small KnowledgeGraph/ folder in any repo so agents read curated context instead of re-reading source files, plus token-efficiency rules.",
+  "author": { "name": "Yash Sarang" },
+  "license": "MIT"
+}
