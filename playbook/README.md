@@ -6,6 +6,7 @@ My working setup as a solo founder (an AI platform for insurance broking) who al
 - [prompts.md](prompts.md): phrasings that work
 - [tokens.md](tokens.md): keeping cost and limits under control
 - [avoid.md](avoid.md): what has gone wrong, and the rule each failure produced
+- [deploy-pipeline.md](deploy-pipeline.md): how my sites get from a push to a server, and how to debug it
 
 ## Principles
 

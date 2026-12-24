@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- New `playbook/deploy-pipeline.md`: the GitHub Actions deploy pipeline my sites share (what the shared workflows do, what a repo and the server need, troubleshooting, known limits), written up after one site's deploy turned out to have been pointing at an old server address.
+
 ## 2026-12-18 (ai-playbook)
 
 - Repo becomes **ai-playbook**: a public guide to how I use AI plus the restore kit. Git history reset to one commit on publishing (the old history held private data); entries below are from before.
