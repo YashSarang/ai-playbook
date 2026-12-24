@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- New `playbook/ui-effects/`: a catalogue of every animation, feature and playful extra on three of my sites (how each is built, what it costs, fallbacks, bugs and fixes), 94 ideas from the web not built yet, rebuild recipes for the four biggest effects, a 65-entry technique reference, and a watch list with a refresh procedure for agents. Written from source code and articles; nothing was watched in a browser.
+
 ## 2026-12-24
 
 - New `playbook/deploy-pipeline.md`: the GitHub Actions deploy pipeline my sites share (what the shared workflows do, what a repo and the server need, troubleshooting, known limits), written up after one site's deploy turned out to have been pointing at an old server address.

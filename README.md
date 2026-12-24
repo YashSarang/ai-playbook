@@ -9,6 +9,7 @@ I'm Yash: founder of an AI platform for commercial insurance broking, and a quan
 | If you want… | Read |
 |---|---|
 | **How I work with AI**: tools per job, workflows, prompts, cost, mistakes | [`playbook/`](playbook/README.md) |
+| **Animations and playful extras for websites**: what I built, ideas, techniques | [`playbook/ui-effects/`](playbook/ui-effects/README.md) |
 | **What's installed**, with reinstall commands | [`inventory/INVENTORY.md`](inventory/INVENTORY.md) |
 | **Set up a new Mac / Windows / Linux box** | [`restore/mac.md`](restore/mac.md) · [`restore/windows.md`](restore/windows.md) · [`restore/linux.md`](restore/linux.md) |
 | **Set up a Claude account** (personal or a Team org seat) | [`restore/claude-account.md`](restore/claude-account.md) |

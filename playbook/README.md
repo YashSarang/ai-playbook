@@ -7,6 +7,7 @@ My working setup as a solo founder (an AI platform for insurance broking) who al
 - [tokens.md](tokens.md): keeping cost and limits under control
 - [avoid.md](avoid.md): what has gone wrong, and the rule each failure produced
 - [deploy-pipeline.md](deploy-pipeline.md): how my sites get from a push to a server, and how to debug it
+- [ui-effects/](ui-effects/README.md): every animation and playful extra on my sites, ideas to use next, and how to build them
 
 ## Principles
 
