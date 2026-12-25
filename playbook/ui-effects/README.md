@@ -4,26 +4,26 @@ Every animation, feature and playful extra on my websites, how each was built, a
 
 | Page | What it holds |
 |---|---|
-| [catalog.md](catalog.md) | Built: scenes, pointer effects, characters, games, sound (21 entries) |
-| [catalog-motion.md](catalog-motion.md) | Built: motion rules, arrivals, scroll, page changes, controls, demos, illustration (43 entries) |
-| [recipes.md](recipes.md) | Numbers and code to rebuild the particle hero, the game and its card, the page-change wave and the arrival system |
-| [ideas.md](ideas.md) | Not built yet: 94 ideas with sources, strongest first |
-| [techniques.md](techniques.md) | 65 techniques: how, link, library, licence, size, support, fallback |
+| [catalog.md](catalog.md) | Built: scenes, pointer effects, characters, games, sound (33 entries) |
+| [catalog-motion.md](catalog-motion.md) | Built: motion rules, arrivals, scroll, page changes, controls, demos, illustration (49 entries) |
+| [recipes.md](recipes.md) | Numbers and code to rebuild the particle hero, the game and its card, the page-change wave, the arrival system, a breakable object and one scene for every page |
+| [ideas.md](ideas.md) | Not built yet: 106 ideas with sources, strongest first |
+| [techniques.md](techniques.md) | 76 techniques: how, link, library, licence, size, support, fallback |
 | [sources.md](sources.md) | Where to look, what to read, how to refresh these pages, and the log |
 
-The catalogue was written from source code, not from watching the sites, and the ideas from write-ups. Each page says what is not verified.
+Last refreshed on 2026-12-25, when the software studio's site (**Studio**) was added. The catalogue was written from source code, not from watching the sites, and the ideas from write-ups. Each page says what is not verified.
 
 ## How an agent uses this
 
 1. Read this page, then only the entries the table below points to.
-2. Prefer something already built: copy its approach, values and fixes. The four biggest have a full [recipe](recipes.md). Portfolio is the main source of drop-in parts. The other two repos are private, so ask me for access.
+2. Prefer something already built: copy its approach, values and fixes. The biggest have a full [recipe](recipes.md). Portfolio is the main source of drop-in parts. The other three repos are private, so ask me for access.
 3. Change the shapes, colours and words to fit the new brand. Two of my sites should not look related.
 4. Need something new? Take it from [ideas.md](ideas.md), then find its method in [techniques.md](techniques.md).
 5. When it ships, add it to the catalogue with its cost, fallbacks and every bug you fixed.
 
 ## Principles
 
-1. **One strong idea per site.** Portfolio is a market that turns into a pond. The insurance site is water and ribbons. Every effect comes from that idea; anything that does not is cut.
+1. **One strong idea per site.** Portfolio is a market that turns into a pond. The insurance site is water and ribbons. The studio site is a broken bowl mended with gold. Every effect comes from that idea; anything that does not is cut.
 2. **Ration the showpieces.** The insurance site allows four. Everything else is quick and small. One thing pulses at a time.
 3. **Real text in the DOM.** Canvas and WebGL are decoration behind it: `aria-hidden`, no pointer events, never over text.
 4. **Motion answers an action.** A scroll, a hover, a click, a drop. Portfolio's text never moves on arrival, and both sites go quieter where people read.
@@ -47,7 +47,7 @@ The catalogue was written from source code, not from watching the sites, and the
 | **Flashing** | Never more than three flashes a second ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)) |
 | **Sound** | Off until asked for |
 
-Known gaps on my own sites, so do not copy them: Portfolio's demo timers ignore reduced motion, its lantern gives no reduced-motion feedback, and its backdrop, capybara and sphere never pause off screen. The startup site hides some content without JavaScript, and its scroll-bound movement ignores reduced motion.
+Known gaps on my own sites, so do not copy them: Portfolio's demo timers ignore reduced motion, its lantern gives no reduced-motion feedback, and its backdrop, capybara and sphere never pause off screen. The startup site hides some content without JavaScript, and its scroll-bound movement ignores reduced motion. On the studio site, phones have no way to open the command menu, the companion cannot be dragged by keyboard, and nobody has listened to the sound or tried a real phone.
 
 ## How I add motion to a site
 
@@ -68,7 +68,7 @@ The strongest model runs the job and takes the decisions that matter. Cheaper on
 
 | I want… | Use | Avoid |
 |---|---|---|
-| A hero people remember | [Particle swarm](catalog.md#particle-swarm-story), or [ribbon sea](catalog.md#ribbon-sea-with-a-boat) for a calmer brand | A stock globe or gradient |
+| A hero people remember | [Particle swarm](catalog.md#particle-swarm-story), or [ribbon sea](catalog.md#ribbon-sea-with-a-boat) for a calmer brand. For one object that carries the whole site, [a scene behind every page](catalog.md#one-scene-behind-every-page) | A stock globe or gradient |
 | Atmosphere on every page | [Living backdrop](catalog.md#living-backdrop) or [dithered sea](catalog.md#dithered-noise-sea) | Video backgrounds |
 | A headline that arrives | [Word by word, in CSS](catalog-motion.md#word-by-word-headline) | Fading the largest element in from zero |
 | Sections that arrive | [Arrival system](catalog-motion.md#arrival-system), then [arrivals by content](catalog-motion.md#arrivals-chosen-by-content) | The same fade-up everywhere |
@@ -76,14 +76,16 @@ The strongest model runs the job and takes the decisions that matter. Cheaper on
 | Scroll progress | [Boat strip](catalog-motion.md#boat-strip-scroll-progress-in-the-header) | A line that crosses the text |
 | To show steps | [Step ribbon](catalog-motion.md#step-ribbon-and-flow-arrows), or one [pinned walkthrough](catalog-motion.md#pinned-walkthrough) | Pinning more than once |
 | A list to feel alive | [Colour flood](catalog-motion.md#buttons-links-and-rows-that-flood) or [strike-through](catalog-motion.md#strike-through-list) | Moving the text itself |
+| Something to break and repair | [Press to break](catalog.md#press-to-break) and [shards carried home](catalog.md#shards-carried-home) | Making it the only way to anything |
+| Text over a moving scene | [Text halo](catalog-motion.md#text-halo-over-a-moving-scene) or [paper sheets](catalog-motion.md#torn-paper-sheets) | Judging contrast by eye |
 | Page changes with character | [Page-change wave](catalog-motion.md#page-change-wave) | A preloader on every page |
 | One highlight in a nav or toggle | [Sliding marker](catalog-motion.md#sliding-nav-marker) | One highlight per item |
 | To prove a product works | [Self-running demos](catalog-motion.md#self-running-demos) or [approval gates](catalog-motion.md#workflow-demo-with-approval-gates) | Screenshots, unlabelled fake data |
 | To show real numbers | [Rolling digits](catalog-motion.md#rolling-digits) or [counting slider](catalog-motion.md#counting-slider-and-shrinking-bars) | Invented figures |
-| A personality | [Mascot](catalog.md#capybara-mascot) | A mascot beside serious copy |
+| A personality | [Mascot](catalog.md#capybara-mascot), or a [3D companion](catalog.md#carved-companion) | A mascot beside serious copy |
 | Visitors to stay and play | [One-button game](catalog.md#beat-the-spread-a-one-button-trading-game) with a [ghost](catalog.md#ghost-opponent) | A game that takes over the keys |
-| Visitors to share | [Scorecard](catalog.md#shareable-scorecard) | Forced sharing |
+| Visitors to share | [Scorecard](catalog.md#shareable-scorecard), [card from the live scene](catalog.md#share-card-from-the-live-scene) or a [challenge link](catalog.md#same-break-again-saved-cracks-and-a-challenge-link) | Forced sharing |
 | Things to discover | [Command menu](catalog.md#command-menu-with-hidden-commands) and [achievements](catalog.md#achievements-and-toast) | Hiding anything important |
 | A form that feels good to send | [Lantern](catalog.md#lantern-send-off-contact) or [pennant burst](catalog.md#pennant-burst) | Celebrating before it succeeds |
-| Sound | [Synthesised jazz](catalog.md#ambient-jazz-synthesised) | Autoplay |
+| Sound | [Synthesised jazz](catalog.md#ambient-jazz-synthesised) or [notes that rise with progress](catalog.md#struck-clay-and-plucked-notes) | Autoplay |
 | Covers without images | [Seeded chart art](catalog-motion.md#seeded-chart-art) | Stock photos |

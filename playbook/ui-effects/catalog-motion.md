@@ -1,6 +1,6 @@
 # Built effects, part 2: arrivals, scroll, page changes, controls, demos
 
-Part 1 is [catalog.md](catalog.md): it defines the site names (**Portfolio**, **Insurer**, **Startup**) and how sure these notes are. The same limits apply here: read from source on 2026-12-25, not watched in a browser.
+Part 1 is [catalog.md](catalog.md): it defines the site names (**Portfolio**, **Insurer**, **Startup**, **Studio**) and how sure these notes are. The same limits apply here: read from source on 2026-12-25, not watched in a browser.
 
 Contents: [Shared rules](#shared-rules) · [Arrivals and text](#arrivals-and-text) · [Scroll](#scroll) · [Page and theme changes](#page-and-theme-changes) · [Navigation and controls](#navigation-and-controls) · [Demos and data](#demos-and-data) · [Illustration](#illustration) · [Retired](#retired)
 
@@ -31,7 +31,7 @@ Contents: [Shared rules](#shared-rules) · [Arrivals and text](#arrivals-and-tex
 - **Reuse:** copy the table into a new site's CSS before the first effect.
 
 ### Pause, calm and reduced motion
-- **Where:** Insurer has all three. Portfolio and Startup have reduced motion only.
+- **Where:** Insurer has all three. Studio has pause and reduced motion. Portfolio and Startup have reduced motion only.
 - **Sees:** a pause button on pages with constant movement. Weak devices get a quieter site without asking.
 - **Built:** `motion-toggle.tsx` sets `html[data-motion-paused]` and `aria-pressed`. `html[data-motion-calm]` is set when `navigator.deviceMemory <= 3` or `connection.saveData`. Movement sits inside `@media (prefers-reduced-motion: no-preference)`.
 - **Cost:** two attributes and a few selectors.
@@ -44,6 +44,7 @@ Contents: [Shared rules](#shared-rules) · [Arrivals and text](#arrivals-and-tex
 | Paused | Released | Paused | Stops | Cleared | Still plays | Off or still |
 | Calm | Still play | Off | Still | Off | 240 ms fade | Off or still |
 
+- **Studio:** pause stops the drawing loop itself, not only the movement, and the CSS hovers still work. Touching the toy starts it again. Under reduced motion there is no loop, so the pause button is not shown. A change of the system setting is followed live.
 - **Pitfalls:** pausing must release blocks that are still waiting to appear. Portfolio reads the reduced-motion setting once, so a change needs a reload. On Startup, `<MotionConfig reducedMotion="user">` stops transform and layout animation only: opacity, size, `pathLength` and scroll-bound values still move.
 - **Reuse:** all of it, on every site.
 
@@ -153,6 +154,21 @@ strip.animate([{ transform: 'none' },
 - **Fallbacks:** weak: hidden without JavaScript (inferred), and the fade stays under reduced motion.
 - **Pitfalls:** the same movement everywhere looks like a template. Prefer the arrival system above.
 - **Reuse:** only where `motion` is already loaded.
+
+### Text halo over a moving scene
+- **Where:** Studio, all text that stands on the live scene.
+- **Sees:** nothing at rest, or a faint soft edge. When the bowl passes behind the words between two sections, they stay readable.
+- **Built:** `Section.module.css`. Stacked `text-shadow`s in the ground colour of the section, tighter on big headings, doubled by day and on phones where the object crosses the text. Phones also get a tinted ground with a soft top edge.
+- **Cost:** CSS only. Its effect on frame rate was not measured.
+- **Fallbacks:** none needed.
+- **Pitfalls:** before it, contrast fell to about 1.2. Judging by eye missed failures: [measure it on real pixels](techniques.md#70-contrast-measured-on-real-pixels). After the fixes no measured line fails, on home and the work page. The privacy and 404 pages were not measured. By day on a phone one heading still dips to about 2.0 for a moment while the room changes colour (open).
+- **Reuse:** drop-in, with one `--ground` variable per section.
+
+```css
+--thin: 0 0 .1em var(--ground), 0 0 .2em var(--ground), 0 0 .35em var(--ground);
+--wide: 0 0 .5em var(--ground), 0 0 .5em var(--ground), 0 0 .7em var(--ground);
+text-shadow: var(--thin), var(--wide);
+```
 
 ## Scroll
 
@@ -375,6 +391,15 @@ const recolor = () => { const css = getComputedStyle(document.documentElement);
 new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["class"] });
 ```
 
+### Day and night switch
+- **Where:** Studio, a button in the bottom bar ("Switch to day" or "Switch to night"; "Day" or "Night" on phones) and a menu command. Night by default; the choice is remembered. It does not follow the visitor's clock.
+- **Sees:** the whole scene changes light, sky and sand, and the page's colours follow. The change is instant.
+- **Built:** `html[data-hour]`, with colours per time and per room in `globals.css`. `stage.ts` has two sets of sun, fill, reflections and bloom.
+- **Cost:** none to speak of.
+- **Fallbacks:** an inline script in the head sets it before the first paint. Each time has its own still picture for browsers without WebGL.
+- **Pitfalls:** by day a dark room can come up behind dark words, so the [text halo](#text-halo-over-a-moving-scene) is denser. Measure contrast in both.
+- **Reuse:** the pattern, with the [theme that recolours every scene](#theme-that-recolours-every-scene).
+
 ### No preloader
 - **Where:** Portfolio.
 - **Sees:** no spinner, skeleton or route transition. The backdrop fades in over 1 s, and the hero shows a plain image until its scene is ready.
@@ -412,6 +437,37 @@ new MutationObserver(recolor).observe(document.documentElement, { attributeFilte
 .wipe { background: linear-gradient(var(--short),var(--short)) no-repeat left / 0 100%;
   transition: background-size .45s cubic-bezier(.2,.8,.2,1), color .2s; }
 .wipe:hover, .wipe:focus-visible { background-size: 100% 100%; color: var(--ground); }
+```
+
+### Menu made of two shards
+- **Where:** Studio, Cmd/Ctrl+K or a "Commands" button.
+- **Sees:** two pieces of clay slide together, slightly turned, and gold runs along the crack between them. The chosen row is a cut chip in the opposite colour. It goes to pages and projects, copies the email, mends or breaks the bowl, and switches day, sound and pause. One phrase, typed in full, gets an answer.
+- **Built:** `CommandMenu.tsx`. A native `<dialog>` with `showModal()`, ARIA combobox and listbox. Two `clip-path` polygons share one jagged edge, and an SVG path of the same points is the seam. 380 ms for the pieces; the seam starts at 200 ms and takes 500 ms.
+- **Cost:** no library.
+- **Fallbacks:** reduced motion: it opens at once. Without WebGL the commands for the scene are left out.
+- **Pitfalls:** cut the background on a layer behind (`::before`), or the shape clips the focus ring. On portrait screens under 40rem the button is hidden, so phones have no way in; the bar and page links cover what matters.
+- **Reuse:** the logic matches the [Portfolio menu](catalog.md#command-menu-with-hidden-commands). Take the split-panel look for any brand with a cut shape.
+
+### Button you hold or press
+- **Where:** Studio, bottom bar: "Hold to mend", then "Drop it".
+- **Sees:** hold it and the bowl closes while a gold seam fills along the button's foot. Let go early and it drifts apart again. One short press does the whole thing.
+- **Built:** `Toy.tsx`, pointer capture. Under 450 ms counts as a click. Both labels share one grid cell, so the button never changes size.
+- **Cost:** a few lines.
+- **Fallbacks:** Enter, Space and screen readers get the one-press version. Reduced motion: no hold, one press finishes.
+- **Pitfalls:** a double click undid itself (fix: ignore presses for 400 ms after the label changes). A held Enter key repeated (fix: ignore `repeat`). Use the event's `timeStamp`, or a busy moment turns a click into a hold.
+- **Reuse:** any hold-to-confirm. Never make holding the only way.
+
+### Torn gold stroke and filling cracks
+- **Where:** Studio: project rows, service rows, and a project reached by a link.
+- **Sees:** a rough brush of gold sweeps behind a huge project name and the text darkens. In services the hairline crack above the row fills with gold, the row moves 12 px, and its shards in the 3D bowl close up and glow.
+- **Built:** CSS `scale` from 0 to 1 on a `clip-path` polygon, 420 ms. `rows.ts` keeps one current row: under the mouse, with keyboard focus, or crossing the middle of a touch screen.
+- **Cost:** CSS, one observer on touch.
+- **Fallbacks:** instant under reduced motion. The rows are normal links and text.
+- **Pitfalls:** `:target` does not match after a client-side route change. Fix: set an attribute from `location.hash`.
+- **Reuse:** the hook gives phones a hover state for free.
+
+```js
+new IntersectionObserver(mark, { rootMargin: "-50% 0px" });   // the row that crosses the middle line
 ```
 
 ### Nudge
@@ -580,6 +636,15 @@ useEffect(() => animate(mv, v, { duration: .5 }).stop, [v]);
 - **Fallbacks:** each is complete as a still picture. Loops stop with the pause button.
 - **Pitfalls:** draw the still first.
 - **Reuse:** the approach, with new drawings.
+
+### Torn paper sheets
+- **Where:** Studio, client quotes.
+- **Sees:** four loose sheets with cut edges, each turned about a degree and set off the grid. The bowl shows behind them. Tablets show them two by two, and on phones they become a swipe row.
+- **Built:** `Proof.module.css`. A different `clip-path` polygon per sheet on a layer behind the text, a light gradient, and `drop-shadow`.
+- **Cost:** CSS only.
+- **Fallbacks:** static, so nothing to reduce. Print shows all four. The phone row takes focus and moves with the arrow keys.
+- **Pitfalls:** use `filter: drop-shadow`, because `box-shadow` is cut off by the clip. Paper is also the simplest way to keep long text readable over a moving scene.
+- **Reuse:** drop-in; draw new edges.
 
 ## Retired
 

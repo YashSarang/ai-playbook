@@ -1,11 +1,11 @@
 # Ideas from the web, not built yet
 
-Collected on 2026-12-25. Strongest first in each group. When you build one, move it to [catalog.md](catalog.md) or [catalog-motion.md](catalog-motion.md).
+Collected on 2026-12-25, in two rounds. Strongest first in each group. When you build one, move it to [catalog.md](catalog.md) or [catalog-motion.md](catalog-motion.md).
 
 **How sure this is.** Nobody opened these sites in a browser. What happens comes from write-ups, mostly by the sites' own makers, read through a tool that summarises pages. Recheck numbers before quoting. "Search only" means only a search result or listing line was seen. Effort and "suits" are opinions.
 
 - **Effort:** S is under a day, M is 1 to 3 days, H is a week or more, for one developer.
-- **Suits:** Portfolio, Insurer and Startup are defined in [catalog.md](catalog.md). Studio is my software studio's site.
+- **Suits:** Portfolio, Insurer and Startup are defined in [catalog.md](catalog.md). Studio is my software studio's site, now built, so check its entries before adding to it.
 - **Source:** the first link is the site, the second the write-up. Where a write-up's address trips this repo's secret scan, the link goes to that day's archive page, which lists the post.
 - Take the idea, never the code or assets, unless the licence allows it.
 
@@ -43,6 +43,7 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 | Logo handoff | The logo leaves the hero and docks into the next section | Tween tied to scroll between two measured boxes | S to M | Studio, Startup | [loopsii.com](https://loopsii.com), [write-up](https://tympanus.net/codrops/2026/11/28/loopsii/) |
 | Bars become the reel | Hero bars widen on scroll until they merge into a full-screen video | Pinned section, ScrollTrigger | M | Studio | [dkton.at](https://dkton.at), [write-up](https://tympanus.net/codrops/2026/11/12/dkton/) |
 | Orbiting steps | Process icons circle the mark | MotionPath on SVG | S | Studio, Startup | [loopsii.com](https://loopsii.com), [write-up](https://tympanus.net/codrops/2026/11/28/loopsii/) |
+| Comic that assembles itself | Scroll moves a camera along the panels of a page. For each new chapter they start scattered, then slide together into the full page. It rewards arriving; keep plain text for reading | React Three Fiber, Lenis, GSAP. The write-up names no reduced-motion path | H | Studio | [ten.375.studio](https://ten.375.studio/en), [write-up](https://tympanus.net/codrops/2026/07/08/) |
 | Words that light up | Words light in turn; a video plays when its word arrives | SplitText | S without sound | Studio, Startup | [dkton.at](https://dkton.at), [write-up](https://tympanus.net/codrops/2026/11/12/dkton/) |
 | Eased sticky | Sticky elements slow into place instead of stopping dead | "CSS sticky with easing"; detail not given | S to M | All | [sticky.jesperlandberg.com](https://sticky.jesperlandberg.com/), [write-up](https://tympanus.net/codrops/2026/12/17/new-on-the-creative-web-1/) |
 | Colour split on a fling | Red and blue separate only above a speed, in the direction of the fling | Fragment shader, frame-rate-corrected easing | M | Portfolio, Studio | [juanmoraromero.com](https://juanmoraromero.com), [write-up](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/) |
@@ -55,7 +56,9 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 |---|---|---|---|---|---|
 | Link grows into the title | A menu link enlarges into the next page's heading and reverses on exit | Swup and GSAP Flip; view transitions could do it (opinion) | S to M | Portfolio, Studio | [joffreyspitzer.com](https://joffreyspitzer.com), [write-up](https://tympanus.net/codrops/2026/02/18/) |
 | Bar wipe with the title | Five bars carry the project's title, then open from the middle to show the project | Halves inside `overflow: hidden` | S to M | Studio | [goodgrowth.com](https://goodgrowth.com), [write-up](https://tympanus.net/codrops/2026/08/27/) |
+| Back to the same spot | A chosen card leaves last. Coming back returns you to the same place in an endless grid, so nobody loses their way | GSAP; how the place is kept is not stated | S to M | Studio, Portfolio | [197historiasilustradas.com](https://www.197historiasilustradas.com/en), [write-up](https://tympanus.net/codrops/2026/12/21/197-historias-ilustradas/) |
 | Label leads the way | The cursor's label travels to the next page's hero | GSAP | M | Studio | [au-rel.io](https://au-rel.io), [write-up](https://tympanus.net/codrops/2026/11/09/au-rel-io/) |
+| Pull into the next world | Scroll past the footer and a window opens on the next page, already running; pull far enough and it fills the screen. Keep the plain link, or people arrive by accident | three.js; only the visible rows of the next scene are drawn | H | Studio | [emotion-agency.com](https://emotion-agency.com), [write-up](https://tympanus.net/codrops/2026/12/18/emotion-agency/) |
 | Magazine zoom-out | The page zooms out, splits into strips, and the next one zooms in; back reverses it | GSAP, `clip-path` | H | Studio | [brandonyasin.com](https://brandonyasin.com), [write-up](https://tympanus.net/codrops/2026/11/04/brandon-yasin-portfolio/) |
 | Slide becomes the backdrop | A clicked card unbends into the case page's background | GSAP and a shader | H | Studio | [mathiasadolfsson.dev](https://mathiasadolfsson.dev), [write-up](https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/) |
 
@@ -79,6 +82,8 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 | Cursor captions | Title, category and year follow the pointer; tiles carry no captions | Pointer tracking | S | Studio, Portfolio | [au-rel.io](https://au-rel.io), [write-up](https://tympanus.net/codrops/2026/11/09/au-rel-io/) |
 | Flow-map smear | A picture smears like liquid behind the cursor with a colour offset | Ping-pong flow map, one shader | M | Studio | [goodgrowth.com](https://goodgrowth.com), [write-up](https://tympanus.net/codrops/2026/08/27/) |
 | Context cursor | Ring, dot, text bar or arrows depending on the target | Follower element. Keep the system cursor | M | Studio | [dkton.at](https://dkton.at), [write-up](https://tympanus.net/codrops/2026/11/12/dkton/) |
+| Halftone trail | The pointer leaves printed dots that bleed onto the pictures and shrink over anything clickable, so the effect also says what can be pressed | Two passes: a fading texture, then a dot pattern | M | Studio, Portfolio | [ten.375.studio](https://ten.375.studio/en), [write-up](https://tympanus.net/codrops/2026/07/08/) |
+| Ink drawn in characters | Strokes spread like ink in water and fade, drawn as text symbols. Off on phones | Two render targets that swap, a small glyph atlas, three.js | M | Portfolio | [modus.fantik.studio](https://modus.fantik.studio/), [write-up](https://discourse.threejs.org/t/96991) |
 | World under the page | The cursor's trail uncovers a pixel world; a click starts a game | Not stated | M | Portfolio | [6g-studio.com](https://6g-studio.com/), [write-up](https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/) |
 | Second cursor as guide | A named second cursor points things out. It was on an earlier version of this site | Not stated | M | Portfolio | [andrewreff.com](https://andrewreff.com/projects/a-portfolio-that-talks-back) |
 
@@ -89,15 +94,19 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 | Code that colours itself | Code samples are coloured with no script | A font feature. Licence not verified | S | Portfolio | [geist-mono-highlight](https://geist-mono-highlight.vercel.app/), [write-up](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) |
 | Burning selection | Selected text turns into fire, ice or lightning | WebGL | M | Portfolio | [hyperselect](https://alixsep.github.io/hyperselect/), [write-up](https://tympanus.net/codrops/2026/12/17/new-on-the-creative-web-1/) |
 | Text that flows round a live shape | The about text wraps a floating character | A measured exclusion shape, updated several times a second | M to H | Portfolio | [6g-studio.com](https://6g-studio.com/), [write-up](https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/) |
+| Title that melts and sheds sparks | The title melts under the pointer and sparks fly along the stroke; it sleeps when still. For one title, never for text to read | A small fluid simulation drives 4,000 particles; WebGPU, TSL. No fallback stated | H | Studio | [text-shed demo](https://spark.ethanchiu.io/fx/text-shed), [write-up](https://tympanus.net/codrops/2026/12/22/the-spark/) |
+| Letters that swell | 3D letters push out near the pointer, change hue with speed, and spring back | WebGPU compute, TSL. No fallback stated; licence not stated | M | Studio | [write-up with demo](https://tympanus.net/codrops/2025/07/22/), Jul 2025 |
 
 ## 3D and physics
 
 | Idea | What happens | Technique | Effort | Suits | Source |
 |---|---|---|---|---|---|
 | Zero-gravity switch | One toggle inverts the colours, floats every card and slows the music | `mix-blend-mode` and a physics state | M, S without 3D | Studio | [6g-studio.com](https://6g-studio.com/), [write-up](https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/) |
+| Bubbles that ring the glass | Stir bubbles in a glass ball; each hard hit bulges the glass and plays a note, lower for bigger bubbles. Quiet by default, starts on the first touch | Position-based physics on the CPU, WebGPU, Web Audio with eight voices at most. Repo has no licence | M to H | Portfolio | [garden anomaly](https://dasprinzip.com/tinker/day41), [write-up](https://tympanus.net/codrops/2026/08/06/) |
 | Draggable physics cards | Real HTML cards can be thrown about. Add a reset button and leave vertical scroll alone on phones | matter-js, MIT | M | Studio | [cardstock](https://github.com/AitorGallardo/cardstock) |
 | 3D path marquee | Cards travel along a drawn curve | React component. Licence not verified | S | Studio | [3d-path-marquee](https://3d-path-marquee.danielpetho.com/), [write-up](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) |
 | Cloth posters | Posters hang from two pins and move in the wind | 50x75 plane, noise | M | Studio | [juanmoraromero.com](https://juanmoraromero.com), [write-up](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/) |
+| Jelly glass grid | Drag an endless grid of glass video cards; the sheet lags, ripples and settles. Add links and arrow keys, which the write-up does not mention | WebGPU cloth solver, TSL, Motion. No fallback stated | H | Studio | [infinite-jelly-glass](https://infinite-jelly-glass.shader.se/), [write-up](https://tympanus.net/codrops/2026/09/08/) |
 | Paper that folds and burns | Sheets roll, peel and burn | React Three Fiber, fluid solver, `paperlab` 0.9, Apache-2.0 | H, M to reuse | Portfolio | [paperlab](https://paperlab.nawwara.studio/), [write-up](https://tympanus.net/codrops/2026/10/18/real-folds-real-fire/) |
 | Peelable cards | A corner lifts on hover; drag curls the card off, release and it flies back | Bend shader, springs | H | Studio | [clipo.one](https://clipo.one), [write-up](https://tympanus.net/codrops/2026/12/23/clipo/) |
 | Take-apart model | Turn, open and dismantle an object piece by piece | 3D model | H | Startup | [delorean.evilrabbit.com](https://delorean.evilrabbit.com/), [write-up](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) |
@@ -109,6 +118,8 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 |---|---|---|---|---|---|
 | Sticky-note pricing | A note curls on hover and turns like a page on click | Cylinder bend shader | M | Studio, Startup | [loopsii.com](https://loopsii.com), [write-up](https://tympanus.net/codrops/2026/11/28/loopsii/) |
 | Lift by distance | Items near the cursor rise and change colour, falling off with distance | A weight function | S to M | All | [clipo.one](https://clipo.one), [write-up](https://tympanus.net/codrops/2026/12/23/clipo/) |
+| Plucked underline | A link's underline opens where the pointer entered and rings like a string, 400 to 1200 ms. Flat for keyboard and reduced motion; a tap plucks it too | One SVG path, `scaleY` and `linear()`. MIT | S | All | [plucked-underline](https://microinteractions.dev/plucked-underline/) |
+| Radio dot that pours | The chosen dot flows from the old option to the new one in 340 ms. Arrow keys skip it | Real radio inputs, an SVG blur filter, Web Animations. MIT | S | Startup, Insurer | [gooey-radio-group](https://microinteractions.dev/gooey-radio-group/) |
 | Object switches | Toggles behave like a lamp cord or a toaster | Not stated | S to M | Portfolio | [turn-me-on](https://turn-me-on.shreerajnarwade.com/), [write-up](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) |
 
 ## Loading and intro
@@ -127,6 +138,7 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 |---|---|---|---|---|---|
 | Looping footer scene | Two swords fight. Use an object the brand owns. Whether it loops is not stated | GSAP timeline | S | Studio | [raviklaassens.com](https://www.raviklaassens.com/), [write-up](https://tympanus.net/codrops/2026/04/07/) |
 | Instrument footer | Across picks the note, up and down sweeps a filter, speed sets the volume; a ghost cursor shows how | Web Audio, no samples | M | Portfolio | [dkton.at](https://dkton.at), [write-up](https://tympanus.net/codrops/2026/11/12/dkton/) |
+| Tree that answers the form | A tree stands by the contact form. An error flashes its leaves red-orange; success turns them green and they fall 2.5 times faster. Keep the written message | A shader pulse with a colour and a fall rate | M, H with the tree | Studio, Portfolio | [emotion-agency.com](https://emotion-agency.com), [write-up](https://tympanus.net/codrops/2026/12/18/emotion-agency/) |
 | Note behind torn paper | A torn piece of paper in the footer hides a discount. A message works too | Not stated | S | Studio, Portfolio | [serotoninn.com](https://serotoninn.com/), [write-up](https://tympanus.net/codrops/2026/11/16/) |
 | Submit fireworks | Sending the form sets off fireworks in the footer. No longer live | Texture | S | Studio | [write-up](https://tympanus.net/codrops/2026/11/28/loopsii/) |
 | Mosaic people | The footer video is redrawn as crosses and dots; the cursor flips cells | Depth-map video | H | Studio | [loopsii.com](https://loopsii.com), [write-up](https://tympanus.net/codrops/2026/11/28/loopsii/) |
@@ -148,7 +160,6 @@ Collected on 2026-12-25. Strongest first in each group. When you build one, move
 | One-rule toy | "Draw a perfect circle": one rule and a score. Give it its own page. Known from press articles; the site blocked our tools | Canvas | S to M | Portfolio | [neal.fun](https://neal.fun/) |
 | Console note | A short greeting for people who open the developer tools. No secrets in it | `console.log` with `%c`. Search only | S | All | [blog](https://www.bryanbraun.com/blog/), post "Several Ways to Hide Easter Eggs on your Website", 1 Apr 2018 |
 | Holiday touch on the logo | The logo changes on hover for a season. Put the dates in code so it switches itself off | Listing only | S | Studio, Startup | [designspells.com](https://www.designspells.com/) |
-| Animated 404 | A character makes the error a small story. Keep the home link on top | Rive or SVG; load it lazily | S to M | All | [rive.app](https://rive.app/blog/8-error-pages-made-with-rive) |
 | Working gadget on a 404 | A usable iPod on a music service's 404 page | Listing only | M | Portfolio | [designspells.com](https://www.designspells.com/) |
 | Key-sequence secret | A key code unlocks something. Add a tap version for phones, such as five taps on the logo | `keydown` | S | Portfolio | See [techniques.md](techniques.md) 62 |
 | Hidden retro mode | After a first visit to the site's dream game, a pixel shard sometimes drifts by; click it for an 8-bit version of that game. On phones, hold a shard until it cracks to enter the dream | Canvas 2D | H | Portfolio | [daikifujita.com](https://daikifujita.com/), [write-up](https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/) |
@@ -165,6 +176,7 @@ Off until asked for, with a mute that is remembered and a pause when the tab is 
 | Recorded button sounds | Real clicks and toggles. Licence not verified | Audio samples | S | Portfolio, Studio | [buttons.joshwcomeau.com](https://buttons.joshwcomeau.com/) |
 | Sound or silence at the door | The visitor picks before entering. It costs everyone one click | The click unlocks audio | S | Portfolio | [dkton.at](https://dkton.at), [write-up](https://tympanus.net/codrops/2026/11/12/dkton/) |
 | Section chords | Each section has its own progression and changes on the next bar | Web Audio | H | Portfolio | [orchestrated.nl](https://orchestrated.nl), [write-up](https://tympanus.net/codrops/2026/12/15/orchestrated/) |
+| Tape stop between rooms | On a page change the old track slows like a stopping tape and the next one speeds into place; hovering a menu muffles everything | Playback rate to .5 and a low-pass filter to 200 Hz, 1.6 s. Howler, Web Audio | S to M | Studio, Portfolio | [emotion-agency.com](https://emotion-agency.com), [write-up](https://tympanus.net/codrops/2026/12/18/emotion-agency/) |
 
 ## Time, place and presence
 

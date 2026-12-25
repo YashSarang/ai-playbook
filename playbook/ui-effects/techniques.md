@@ -1,6 +1,6 @@
 # Technique reference
 
-How each technique works, where to learn it, what it needs and what to show when it cannot run. 65 techniques, looked up on 2026-12-25. Ideas that use them are in [ideas.md](ideas.md); the ones already on my sites are in [catalog.md](catalog.md) and [catalog-motion.md](catalog-motion.md).
+How each technique works, where to learn it, what it needs and what to show when it cannot run. 76 techniques, looked up on 2026-12-25. Ideas that use them are in [ideas.md](ideas.md); the ones already on my sites are in [catalog.md](catalog.md) and [catalog-motion.md](catalog-motion.md).
 
 **How sure this is**
 - **Link:** "opened" means the page loaded and its title matched, not that it was read in full. "read" means it was read as text. "listed there, not read" means the page that lists the post was opened, but not the post. No demo was watched or run.
@@ -32,6 +32,7 @@ Thousands of copies of one mesh (stones, petals, cards). One InstancedMesh, one 
 - **Support:** [WebGL 2](#browser-support)
 - **Risk:** Updating every matrix on the CPU each frame is the bottleneck. Docs: https://threejs.org/docs/pages/InstancedMesh.html
 - **Fallback:** fewer instances on phones; poster image
+- **I built one:** [molten gold seams](catalog.md#molten-gold-seams)
 
 ### 2. R3F performance patterns
 Keeps a React 3D scene cheap. Mutate refs inside useFrame instead of setState; use frameloop="demand" for still scenes and drop pixel ratio when slow.
@@ -507,6 +508,7 @@ Tiny click, pop, success sounds. Synthesize (ZzFX) or play a sprite; create/resu
 - **Support:** Web Audio: Chrome 35, Firefox 25, Safari 14.1 ([feed](https://api.webstatus.dev/v1/features/web-audio))
 - **Risk:** Unwanted sound annoys: off by default, visible mute, remember choice. Hook: https://www.joshwcomeau.com/react/announcing-use-sound-react-hook/
 - **Fallback:** silent
+- **I built one:** [struck clay and plucked notes](catalog.md#struck-clay-and-plucked-notes)
 
 ### 58. Ambient sound bed
 Optional room tone or generated drone. Looped buffer or oscillators through a gain node that fades in.
@@ -577,6 +579,113 @@ Search hits or a moving reading highlight. Register Range objects and style them
 - **Support:** Chrome 105, Firefox 149, Safari 17.2 ([feed](https://api.webstatus.dev/v1/features/highlight))
 - **Risk:** Only colour-type styles apply
 - **Fallback:** no highlight
+
+## Keeping a 3D page fast and readable
+
+Links here were opened on 2026-12-25. The numbers come from the Studio site's code and build notes, measured on one Mac.
+
+### 66. Compile shaders before showing the scene
+No freeze on the first frame. `renderer.compileAsync(scene, camera)` compiles in parallel and resolves when the scene can draw; keep a still picture up until then.
+- **Link:** https://threejs.org/docs/pages/WebGLRenderer.html (read)
+- **Library:** three 0.188 MIT, ~190 KB
+- **Support:** uses [KHR_parallel_shader_compile](https://developer.mozilla.org/en-US/docs/Web/API/KHR_parallel_shader_compile) (support not looked up)
+- **Risk:** Lights and environment must be set first. With post-processing, set the composer's render target before the call, as Studio does. A new material later compiles again, so keep and reuse materials
+- **Fallback:** the still picture stays
+- **I built one:** [one scene behind every page](catalog.md#one-scene-behind-every-page)
+
+### 67. Noise baked into a small 3D texture
+Cheaper noise in heavy shaders. Fill a 32x32x32 RGBA texture with random numbers once, repeat it, and let the GPU blend between them instead of hashing on every pixel.
+- **Link:** https://threejs.org/docs/pages/Data3DTexture.html (opened)
+- **Library:** three 0.188 MIT, ~190 KB; about 25 lines of your own
+- **Support:** [WebGL 2](#browser-support)
+- **Risk:** The pattern repeats every 32 cells. Smooth the coordinate yourself, or the grid shows. Dispose of the texture once, where it is shared
+- **Fallback:** hash noise at a lower render scale
+- **I built one:** [rooms of sky and raked sand](catalog.md#rooms-of-sky-and-raked-sand)
+
+### 68. Render scale that follows the frame time
+Stays smooth on slow machines without a settings menu. Average the frame time; above 21 ms step the pixel ratio down (1, .85, .7, .6), after 4 s of good frames try one step up.
+- **Link:** https://drei.docs.pmnd.rs/performances/performance-monitor (read; the same idea as a component)
+- **Library:** none, about 30 lines; or @react-three/drei 10.7 MIT
+- **Support:** all
+- **Risk:** It can swing up and down: double the wait each time a step up fails. If fewer pixels change nothing, the browser is holding the rate down (battery saver), so go back to full. Ignore gaps over 250 ms. Studio's was unit-tested and seen dropping, not seen recovering
+- **Also:** choose edge-smoothing samples by pixel ratio: 2 at a ratio of 2 or more, otherwise 4. Draw bloom at half size
+- **Fallback:** a fixed pixel ratio
+- **I built one:** [one scene behind every page](catalog.md#one-scene-behind-every-page)
+
+### 69. Geometry built in a Web Worker
+Heavy shapes with no freeze. Keep the maths free of the DOM and three.js, run it in a module worker, and transfer the array buffers instead of copying them.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects (opened)
+- **Library:** none needed
+- **Support:** module workers: Chrome and Edge 80, Firefox 114, Safari 15 ([feed](https://api.webstatus.dev/v1/features/js-modules-workers))
+- **Risk:** Answers can arrive after they are wanted: number the requests and drop old ones. On an error, finish the waiting jobs directly
+- **Fallback:** call the same function on the main thread
+- **I built one:** [bowl cut into shards](catalog.md#bowl-cut-into-shards)
+
+### 70. Contrast measured on real pixels
+Finds unreadable text over a moving scene, which a colour picker cannot. A script scrolls in steps. At each stop it screenshots the page with the text made transparent, finds the pixels next to the letters, and compares them with the text colour.
+- **Link:** https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html (opened)
+- **Library:** none; headless Chrome and a small PNG reader. The script was a one-off and is not in the site's repo
+- **Support:** test only
+- **Risk:** Ignore the best and worst 2% of pixels, or one spark fails the page. Studio used 4.5, or 3 from 24 px up. Run each theme and size, and between sections too, where the scene crosses the words
+- **Fallback:** text on a solid sheet
+- **I built one:** [text halo over a moving scene](catalog-motion.md#text-halo-over-a-moving-scene)
+
+### 71. View transitions on one element
+Two lists reorder at once, or a panel morphs, while the rest of the page stays clickable. `element.startViewTransition()` limits the snapshot to that element.
+- **Link:** https://developer.chrome.com/docs/css-ui/view-transitions/element-scoped-view-transitions (read)
+- **Library:** none needed
+- **Support:** Chrome 147 for the page's demos; other browsers not stated there
+- **Risk:** Starting one on an element that already runs one skips the first. Nested groups can cover classic scrollbars (known bug)
+- **Fallback:** instant change: check that the method exists
+
+## Touch, resizing and links
+
+From the Studio site's code. Links were opened on 2026-12-25. Its touch handling was tried only with emulated touch in headless Chrome, and nothing here on a real phone.
+
+### 72. Claim a finger only when it means it
+A draggable scene behind a page otherwise traps the scroll, or strikes the object on every swipe. On touch, hold the gesture back: claim it after 150 ms, or at once if the first move is sideways. A first move up or down drops it and the page scrolls. A tap counts on release.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event (opened)
+- **Library:** none, about 80 lines
+- **Support:** all current browsers (not looked up)
+- **Risk:** Only a non-passive `touchmove` can stop the scroll once claimed. Let one `pointerId` own the gesture and ignore the rest. Give `pointercancel`, blur and a lost button their own path that commits nothing, or a scroll fires the action
+- **Fallback:** a button that does the same
+- **I built one:** [press to break](catalog.md#press-to-break)
+
+### 73. Resize a canvas just before you draw
+Setting a canvas's size clears it. If a frame ends between the resize and the draw, whatever is behind it flashes through. With a render loop, only mark the size as stale and apply it inside the loop, right before the draw. With the loop off, resize and draw in the same task.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/width (opened)
+- **Library:** none needed
+- **Support:** all
+- **Risk:** The same applies to a change of render scale or pixel ratio, not only of size
+- **Fallback:** not needed
+- **I built one:** [one scene behind every page](catalog.md#one-scene-behind-every-page)
+
+### 74. Notice a change of pixel density
+A window moved to another screen keeps its CSS size, so no `ResizeObserver` fires and the canvas stays blurry or oversized. In the loop, compare `devicePixelRatio` with the value last used. For paused and reduced-motion pages, listen to `matchMedia(`(resolution: ${devicePixelRatio}dppx)`)` once, resize, then listen again with the new value.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio (opened)
+- **Library:** none needed
+- **Support:** all current browsers (not looked up)
+- **Risk:** The query names one density, so it must be made again after each change. Not tried with two real screens
+- **Fallback:** the next resize fixes it
+- **I built one:** [one scene behind every page](catalog.md#one-scene-behind-every-page)
+
+### 75. In-page links that work every time
+With a client-side router, a `#` link can do nothing the second time, and Back returns to the section instead of where the reader was. Send every such link through one function: set `location.hash`, then remove the `#` with `history.replaceState`, keeping the router's state.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState (opened)
+- **Library:** none, about 30 lines
+- **Support:** all
+- **Risk:** The address no longer holds the section, so it cannot be copied from there. `:target` stops matching, so mark the section with an attribute. Turn smooth scrolling on for that one jump only, or Back and Tab crawl
+- **Fallback:** plain `#` links without JavaScript
+- **I built one:** [torn gold stroke and filling cracks](catalog-motion.md#torn-gold-stroke-and-filling-cracks)
+
+### 76. A mail link that is not too long
+A contact form with no server opens `mailto:` with the message in the address, and some mail apps cut or refuse a long one. Encode first. Over about 1900 characters, copy the message, open the mail with the subject only, and say to paste it.
+- **Link:** https://www.rfc-editor.org/rfc/rfc6068 (opened; it is the `mailto:` format, not the source of the limit)
+- **Library:** none needed
+- **Support:** all
+- **Risk:** 1900 is a margin under a commonly quoted 2000, not a tested limit. Encoding can make text several times longer. If copying fails, use the full link. No real mail app was tried
+- **Fallback:** a "Copy message" button and the plain address
+- **I built one:** on Studio's contact form
 
 ## Testing motion in headless Chrome
 

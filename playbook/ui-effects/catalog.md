@@ -1,14 +1,15 @@
 # Built effects, part 1: scenes, pointer, characters, sound
 
-Every effect of these kinds that my sites already have. Part 2, [catalog-motion.md](catalog-motion.md), covers arrivals, scroll, page changes, controls and demos. [recipes.md](recipes.md) has the numbers to rebuild the four biggest ones.
+Every effect of these kinds that my sites already have. Part 2, [catalog-motion.md](catalog-motion.md), covers arrivals, scroll, page changes, controls and demos. [recipes.md](recipes.md) has the numbers to rebuild the biggest ones.
 
-**How sure this is.** Written on 2026-12-25 from the source code, commits and code comments. Nobody watched the effects while writing this, so every "Sees" line is read from code. Browser, phone and Safari behaviour, frame rates and sound quality are not verified unless a line says so.
+**How sure this is.** Written on 2026-12-25 from the source code, commits and code comments. Nobody watched the effects while writing this, so every "Sees" line is read from code. Browser, phone and Safari behaviour, frame rates and sound quality are not verified unless a line says so. **Studio** was added later the same day, from a working copy that was still being edited. For it I also saw five still screenshots and used its builders' test notes (headless Chrome on one Mac): no real phone, Safari or Firefox.
 
 | Name used here | Site | Stack |
 |---|---|---|
 | **Portfolio** | [yashsarang.com](https://yashsarang.com). Paths are under `app/` in its repo | Next.js 15, React 19, Tailwind 4, three.js 0.188, no animation library |
 | **Insurer** | An insurance company website. Private repo. Whether the version read here is live is not verified | Next.js, plain CSS motion, no animation library |
 | **Startup** | My startup's marketing site. Private repo | Next.js, React, the `motion` library |
+| **Studio** | My software studio's site. Private repo. Not live when this was written. Paths are under `src/` | Next.js 16, React 19, three.js 0.188, plain CSS, no animation library |
 
 Contents: [Backgrounds and scenes](#backgrounds-and-scenes) · [Pointer and touch](#pointer-and-touch) · [Characters, games and rewards](#characters-games-and-rewards) · [Sound](#sound)
 
@@ -128,6 +129,81 @@ float n = fbm(uv*2.2 + q*1.8 + vec2(t*.02, 0.));
 float idx = floor(clamp(n*1.25-.2,0.,1.)*4. + bayer4(cellId) - .5);  // palette step
 ```
 
+### One scene behind every page
+- **Where:** Studio, every page.
+- **Sees:** one 3D scene sits behind the whole site. It holds still while a section is read and travels to a new view between sections. A page change is the same kind of journey, with no cut.
+- **Built:** `World.tsx` in the root layout holds the only canvas, so it never unmounts. Each section carries `data-stop="name"`. `stops.ts` holds a camera, spin, crack width, gold amount and screen offset per stop, and `poseAt()` blends two of them. The first and last 15% of each gap are rest. The real pose chases the wanted one at `1 - exp(-5 dt)`.
+- **Text side:** `camera.setViewOffset` slides the picture sideways or up, so the object stands beside the words without changing its perspective. Screens narrower than 4:5 have their own offset and distance.
+- **Cost:** about 160 KB gzip in two script chunks, three.js included (one local build; other code may be in them). The build notes give a median of 9 to 14 ms a frame at 1440x900 and 2x on an Apple M5, on a busy machine.
+- **Fallbacks:**
+  - WebGL is asked for on a spare canvas first, so a browser without it never downloads three.js. It gets a still picture that stays behind the page: text sections let a little through, and the hero, contact, privacy and 404 views show the bowl. Phones load their own stills (about 40 KB; desktop ones about 120 KB). The still layer is not drawn while the live scene runs, so it is not downloaded then.
+  - No JavaScript: the same stills, all text, and no control bar.
+  - Reduced motion: no loop. Each section is one still frame, redrawn when the section, size or theme changes.
+  - Pause, or a hidden tab: drawing stops. A lost context goes back to the still, and starts again if the browser restores it.
+- **Pitfalls:**
+  - Keep the scene out of the pages. On a page change only the list of stops changes.
+  - Size the canvas `100lvh`, not from `innerHeight`.
+  - A still behind the canvas flashed through when a resize cleared it. Fix: [resize just before the draw](techniques.md#73-resize-a-canvas-just-before-you-draw).
+  - Moving the window to another screen changes the pixels but not the CSS size: [watch the density](techniques.md#74-notice-a-change-of-pixel-density).
+  - On phones the object is small or behind a tint in some sections (open).
+- **Reuse:** the structure suits any single-object site: [rebuild recipe](recipes.md#one-scene-for-every-page).
+
+```js
+const raw = clamp((at - i - .15) / .7), t = raw * raw * (3 - 2 * raw);    // at = 1.5: halfway from stop 1 to 2
+camera.setViewOffset(w, h, -shift.x * w, shift.y * h, w, h);              // move the picture, not the camera
+```
+
+### Bowl cut into shards
+- **Where:** Studio, every page.
+- **Sees:** a hand-thrown bowl in 8 to 17 curved pieces, with rough broken faces and a rounded rim. No two breaks are the same, and pieces near the blow are smaller.
+- **Built:** `bowl.ts`, pure geometry with tests. The bowl is a function over a flat disc. The disc is cut into Voronoi cells, one noise warp bends every border, and the result is lifted onto the bowl, so neighbours always fit. A seed, a count and a hit point give the same break every time.
+- **In a worker:** `cut.ts` sends the job to `bowl.worker.ts`, which hands the arrays back without copying. If no worker can start, or it fails, the same function runs directly. The next break is cut while the visitor looks at the last one.
+- **Cost:** 16 KB source, no physics or boolean library, no model file. The build notes found no main-thread task over 50 ms during a break.
+- **Fallbacks:** the direct call. It has not been exercised in a browser.
+- **Pitfalls:**
+  - A cut can give fewer pieces than asked for. Store the real number, which gives the identical cut.
+  - Spacing must not depend on the count. Then 12 pieces are the first 12 of 17.
+  - A blow on the rim gave too few pieces. Fix: tighter spacing there.
+- **Reuse:** any object that can be written as a surface over a disc: [rebuild recipe](recipes.md#breakable-object).
+
+### Molten gold seams
+- **Where:** Studio, every page.
+- **Sees:** liquid gold creeps along each crack and closes it as you scroll. While pieces hang apart, gold threads stretch between them, sag, thin and part, and a drop slides down each. A wave of light runs through the seams when the bowl is whole.
+- **Built:** `ceramic.ts`. three.js standard materials changed through `onBeforeCompile`.
+  - **Flow:** every gold vertex stores its distance from the blow. One uniform says how far the gold has run, so it spreads outwards with a swollen front. Bare clay shows until it arrives.
+  - **Per shard:** each shard's gold has its own flow, so a piece placed by hand fuses at once while the rest wait.
+  - **Threads:** up to 160 instanced tubes between points both shards share. Everything about their shape is in the vertex shader.
+  - **Glaze:** white crackle and poured green, from noise in the object's rest position, so the pattern stays put when it breaks. Bloom at half size.
+- **Cost:** part of the scene. One material per shard, kept from bowl to bowl, because a new one would compile again.
+- **Fallbacks:** reduced motion: the gold is simply there. No WebGL: the still picture.
+- **Pitfalls:**
+  - Thin crackle lines shimmered. Fix: never thinner than a pixel; make them paler instead.
+  - A narrow mirror shows flat colour. Fix: light panels to reflect, and a lit edge along each seam.
+  - Lamps left round white spots. Fix: turn direct highlights down and let the panels shine.
+- **Reuse:** the flow attribute works for any fill that spreads along a path. The glaze is specific.
+
+```glsl
+vG = smoothstep(aFlow - .10, aFlow + .02, max(uGold, uSeat) * 1.15 - .08);   // aFlow: distance from the blow
+float front = 1. - abs(vG * 2. - 1.);
+vec3 transformed = position - aOff * (1. - vG * (1. + front * .9));          // thin, swollen at the front, then full
+```
+
+### Rooms of sky and raked sand
+- **Where:** Studio.
+- **Sees:** sky, horizon and sand change colour by section: dusk, a green wall, indigo, and dusk again. Rings are raked in the sand under the bowl, and long lines part round them like water round a stone. Flakes of gold leaf drift, but not over the text.
+- **Built:** `stage.ts`. One sky sphere and one flat plane. The furrows are only a bent normal and a darker line in the sand's shader, not geometry. Colours ease at `1 - exp(-2.6 dt)`. The page's own CSS colours change with `html[data-room]`. 90 flakes in one draw call shrink to nothing as they near the text's side of the screen.
+- **Cost:** part of the scene.
+- **Fallbacks:** the CSS colours change without WebGL too.
+- **Pitfalls:** keep the lights the same in every room, or the gold turns red. Fade the furrows out by pixel size, or they flicker in the distance. Smooth skies show bands: add a little dither.
+- **Reuse:** the furrow shader is drop-in for any ground plane.
+
+```glsl
+// p: point on the sand; R: radius of the rings. Rings inside, a stream that parts round them outside
+float line(vec2 p, bool ring){ float r2 = dot(p,p);
+  return ring ? sqrt(r2) : (p.y + .55*sin(p.x*.42+.6) + .22*sin(p.x*.93+p.y*.35)) * (1. - R*R/r2); }
+// the furrows are sin(line(...) * 23.)
+```
+
 ## Pointer and touch
 
 ### Cursor ribbon and click sparks
@@ -201,6 +277,47 @@ const y = 1 - ((i+0.5)/n)*2, r = Math.sqrt(1-y*y), a = i*Math.PI*(3-Math.sqrt(5)
 const turn = Math.atan2(-x, z) - yaw;
 goalYaw = yaw + Math.atan2(Math.sin(turn), Math.cos(turn));   // shortest way round
 ```
+
+### Press to break
+- **Where:** Studio, hero and contact, on the whole bowl.
+- **Sees:** press and it trembles, with the seams near the finger glowing. Let go and it bursts from that point. A quick press gives 8 pieces, half a second 12, over 1.1 s 17.
+- **Built:** `play.ts`. The press starts cutting at once and cuts again at each tier. On release: 45 ms of nothing, a crack, then time slows to about 5% while the shards hang for .86 s. 64 instanced chips fly out. The camera shakes; the page does not.
+- **Cost:** part of the scene; no physics library. The build notes give 57 to 60 frames a second while breaking.
+- **Fallbacks:** a button breaks it too, from the keyboard as well. Reduced motion: the new break is simply there.
+- **Pitfalls:**
+  - Only the words themselves refuse a press. A heading's box is far wider than its text and blocked the shards beside it.
+  - Moving more than 12 px turns the press into a spin of the bowl.
+  - A swipe that starts on the bowl must still scroll: [claim a finger late](techniques.md#72-claim-a-finger-only-when-it-means-it). A cancelled pointer breaks nothing.
+  - Not tried on a real phone.
+- **Reuse:** the timing suits any "break it" moment. Tiers and springs: [rebuild recipe](recipes.md#breakable-object).
+
+```js
+const pieces = (held) => (held < .5 ? 8 : held < 1.1 ? 12 : 17);
+const slow = (t) => (t < .045 ? 0 : .055 + .945 * Math.exp(-(((t - .045) / .15) ** 2)));   // speed of time after the blow
+```
+
+### Shards carried home
+- **Where:** Studio, hero and contact.
+- **Sees:** drag a shard and it follows with weight, trailing gold and lighting up as it nears its place. Then it jumps in and its neighbours shiver. A tap sends one home by itself. At the end a line says how many pieces you placed by hand, and in how many seconds.
+- **Built:** `play.ts`, `Toy.tsx`, `Result.tsx`. One damped spring per shard. It seats within .35 units of home, and never before half the distance it was carried. When the last shards are behind the bowl, the bowl turns to bring one forward.
+- **Cost:** part of the scene. Hit tests check bounding spheres first, because each piece has thousands of triangles.
+- **Fallbacks:** one button mends everything, and the right arrow key places one shard (announced to screen readers, with no visible hint). Reduced motion: pieces land at once.
+- **Pitfalls:**
+  - A fixed seating distance caught shards that already floated near home. Fix: the "half the distance" rule.
+  - A finger on a shard is claimed only after 150 ms or a sideways first move, so up and down still scrolls ([how](techniques.md#72-claim-a-finger-only-when-it-means-it)). One pointer owns the gesture, and a cancelled one seats nothing.
+  - Count honestly: the button and the key never count as "by hand", and the clock starts at the first touch.
+  - Single shards are small targets. Fix: on touch, a loose shard can be picked up to 24 px outside its edge.
+  - The result panel covered the main button on phones. Fix: on portrait screens it takes the place of the header.
+- **Reuse:** a repair toy for any object in parts.
+
+### Cracked word in the headline
+- **Where:** Studio, one word of the hero title.
+- **Sees:** press the word and it falls apart, then comes back with gold in the joins. The same crack is there after a reload. Nothing hints at it.
+- **Built:** `lib/crack.ts` with a test, `Crack.tsx`. Copies of the word, each clipped to one Voronoi piece, lie over a gold copy. Web Animations, 1900 ms. Everything is in percent of the word, so it should survive a resize (not tested).
+- **Cost:** 5 KB source, no library, no WebGL.
+- **Fallbacks:** the real word stays in the heading for screen readers; only its colour goes. Reduced motion or pause: the crack appears at once.
+- **Pitfalls:** wait for `document.fonts.ready` before drawing a saved crack. Straight cuts look machined, so bend them with a sine.
+- **Reuse:** drop-in for any large word.
 
 ## Characters, games and rewards
 
@@ -330,6 +447,66 @@ flag.animate([{ transform: 'scaleX(0)', opacity: 1 },
 // each flag is 1.5rem x .5rem with skewX(-24deg); ease out on the way up, ease in on the way down
 ```
 
+### Carved companion
+- **Where:** Studio: hero, services, contact and the 404 page. On portrait screens it is not in services, and in the hero only on tablets.
+- **Sees:** a small glazed animal with one ear mended in gold. It hops, looks round at a visitor who points at it and stays put, and hops after the pointer where there is no text. Pick it up and drop it: it tips over and rights itself. It dozes after 24 s without attention, is thrown clear when the bowl breaks, and sits inside the finished bowl at contact.
+- **Built:** one module of its own in `world/`, no model file. 17 ellipsoids melt into one distance field, marching cubes turn it into a mesh, and each vertex is then moved onto the true surface so a coarse 48-cell grid looks smooth. Face, paws and crackle are painted in the shader. It moves as one solid piece, so there is no skeleton. A small set of moods like the [mascot](#capybara-mascot) runs it.
+- **Cost:** 28 KB source, 13 KB gzip, loaded after the scene is ready. Carving takes about .1 to .5 s in turns of about 10 ms. Its share of a frame is not settled: a median of 1.2 ms on a busy machine.
+- **Fallbacks:** one constant switches it off, and then its code is not downloaded. Reduced motion: it sits still. No WebGL: it is not there.
+- **Pitfalls:**
+  - Keep it off the text: each section has a box beside the words, in screen units. A test runs three minutes of wandering.
+  - It can pass through a shard for a moment while thrown clear (open).
+  - It seemed to float in the phone hero, where no sand shows. Fix: leave it out there.
+  - Dragging has no keyboard way, and touch dragging was not tested.
+- **Reuse:** the carving method, with other ellipsoids. The behaviour assumes something in the middle to avoid.
+
+```js
+let d = 9;                                               // smooth union of ellipsoids
+for (const l of lumps) { const e = ellipsoid(l, x, y, z), h = l.soft && Math.max(l.soft - Math.abs(d - e), 0) / l.soft;
+  d = Math.min(d, e) - h * h * l.soft / 4; }
+```
+
+### Same break again: saved cracks and a challenge link
+- **Where:** Studio.
+- **Sees:** your break is still there after a reload. After mending it you can copy a link; whoever opens it gets the same break and one line that invites them to mend it.
+- **Built:** `lib/share.ts` with a test. The break is `seed.count.x.y`, a few digits, used both in `localStorage` and after `#break=` in the address. The link wins over storage.
+- **Cost:** a few lines, no server. A fragment is not sent to the server.
+- **Fallbacks:** blocked storage: the toy works and forgets. No clipboard: the link appears in a selected field.
+- **Pitfalls:**
+  - Treat both sources as hostile: a strict pattern, then ranges, then ignore.
+  - Keep the hit point in whole thousandths, or the link gives a slightly different cut.
+  - Listen for `hashchange`, for links opened in a tab that already shows the site.
+  - When the visitor makes a new break, remove the old one from the address.
+- **Reuse:** any toy whose state comes from a seed.
+
+```js
+if (!/^\d{1,5}\.\d{1,2}(\.-?\d{1,4}\.-?\d{1,4})?$/.test(code)) return;
+const [seed, count, x, y] = code.split(".").map(Number);
+if (count < 8 || count > 17 || (x !== undefined && Math.hypot(x, y) > 1000)) return;
+```
+
+### Share card from the live scene
+- **Where:** Studio, after mending.
+- **Sees:** a 1080x1350 picture of your own mended bowl, close up, with its number, your result and the dare. The companion is on it only when it sits in the bowl. It opens the share sheet, or downloads.
+- **Built:** `picture()` in `engine.ts` resizes the renderer to the card, moves to a portrait camera, draws one frame, and puts everything back in a microtask. `drawCard()` copies it to a 2D canvas and adds the words. The rest is as in the [scorecard](#shareable-scorecard).
+- **Cost:** one extra frame, no library, nothing uploaded.
+- **Fallbacks:** no file sharing: it downloads. Without WebGL there is no toy, so no card.
+- **Pitfalls:**
+  - A WebGL canvas is empty after its task. Copy it before the first `await`.
+  - Drawing the card moved the companion on screen. Fix: hide or keep it for that one frame, and do not step it.
+  - Cropping the page's own view gave a tiny bowl on phones. Fix: a separate close-up.
+  - The share sheet was tested only with a stand-in.
+- **Reuse:** drop-in idea for any 3D scene the visitor changes.
+
+### The missing piece (404)
+- **Where:** Studio, page not found.
+- **Sees:** one large shard lies in the raked sand, with the companion beside it. It can be picked up, turned and put down somewhere else. The words say the piece is missing, and a plain link goes home.
+- **Built:** a stop named `lone` in the same scene. The other shards sink under the sand.
+- **Cost:** nothing beyond the scene.
+- **Fallbacks:** the text and the link need no script. The status is a real 404.
+- **Pitfalls:** the companion covered part of the shard. Fix: it sits behind it, so the whole outline shows.
+- **Reuse:** show one part of the site's main object as the thing that is lost. For a drawn or [Rive](techniques.md#55-rive) character instead, see [Rive's error pages](https://rive.app/blog/8-error-pages-made-with-rive).
+
 ## Sound
 
 ### Ambient jazz, synthesised
@@ -347,6 +524,20 @@ const book = () => {
   while (next < ctx.currentTime + 0.5) { play(next, score(beat++)); next += BEAT; }
 };
 timer = setInterval(book, 120);
+```
+
+### Struck clay and plucked notes
+- **Where:** Studio, a "Play sound" button (then "Mute sound"). Off on every visit.
+- **Sees and hears:** a dry crack and falling crumbs when the bowl breaks, a clay tap when a shard is touched, and a plucked note for each shard seated, one step higher each time. So mending by hand plays a tune. A quiet stray note now and then.
+- **Built:** `lib/sound.ts`, 3.5 KB source, Web Audio only. Clay is four sines at 1, 2.32, 3.87 and 5.4 times the pitch. The crack is .35 s of fading noise through a 2100 Hz band-pass. Notes come from an eight-note Japanese scale on D. A compressor sits at the end.
+- **Cost:** no audio files.
+- **Fallbacks:** the audio context is made only by the button. Nothing depends on sound.
+- **Pitfalls:** nobody has listened to it yet, so treat the mix as untested. Do not read `audio.state` for the label: a new context inside a click may already say "running".
+- **Reuse:** the rising note suits any task with steps.
+
+```js
+const clay = (f, level) => [[1,1],[2.32,.6],[3.87,.34],[5.4,.18]].forEach(([m, a]) => tone(f * m, level * a, .9 / m));
+const join = () => pluck(SCALE[step++ % SCALE.length] * 1.5);      // back to 0 when it breaks or is whole
 ```
 
 ## Credits

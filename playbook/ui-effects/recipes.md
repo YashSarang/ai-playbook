@@ -1,10 +1,10 @@
 # Rebuild recipes
 
-The numbers and structure needed to rebuild the four biggest effects without the original code. Why each exists, its cost and its bugs are in the catalogue: [swarm](catalog.md#particle-swarm-story), [game](catalog.md#beat-the-spread-a-one-button-trading-game), [scorecard](catalog.md#shareable-scorecard), [page wave](catalog-motion.md#page-change-wave), [arrivals](catalog-motion.md#arrival-system).
+The numbers and structure needed to rebuild the biggest effects without the original code. Why each exists, its cost and its bugs are in the catalogue: [swarm](catalog.md#particle-swarm-story), [game](catalog.md#beat-the-spread-a-one-button-trading-game), [scorecard](catalog.md#shareable-scorecard), [page wave](catalog-motion.md#page-change-wave), [arrivals](catalog-motion.md#arrival-system). The last two recipes come from Studio and link to their entries.
 
 **How sure this is.** Values were copied from the source on 2026-12-25. These sketches were not built or watched in a browser. The wave generator was run in Node and matches the shipped polygons.
 
-Contents: [Particle hero](#particle-hero) · [One-button game and card](#one-button-game-and-card) · [Page-change wave](#page-change-wave) · [Arrival system](#arrival-system)
+Contents: [Particle hero](#particle-hero) · [One-button game and card](#one-button-game-and-card) · [Page-change wave](#page-change-wave) · [Arrival system](#arrival-system) · [Breakable object](#breakable-object) · [One scene for every page](#one-scene-for-every-page)
 
 ## Particle hero
 
@@ -207,3 +207,49 @@ Mark blocks with a class and mount one component in the layout. The script only 
 6. One MutationObserver handles blocks added later. They play at once if on screen.
 7. Another watches the pause attribute. On pause, or when reduced motion turns on, remove `data-tide` everywhere.
 8. Blocks marked "late", such as a chat, start only when 60% is visible. Their safety timeout is 2500 ms.
+
+## Breakable object
+
+From the [bowl](catalog.md#bowl-cut-into-shards), [press to break](catalog.md#press-to-break) and [shards carried home](catalog.md#shards-carried-home). Everything comes from `{seed, count, hit}`, so a break can be saved or shared.
+
+### Cut
+1. Write the object as `surface(x, y)` over the unit disc, for the inside and the outside. The middle is the foot, the edge is the rim.
+2. Pick points with a seeded random. Reject a point closer to another than `gap = .16 + spread * distance to the hit`. `spread = .3 - .16 * |hit|²`, or .3 with no hit. Stop at `count` points or 4000 tries. Never let `gap` depend on `count`.
+3. Clip the disc (180 corners) by the half-planes between the points. Remember which neighbour made each edge.
+4. Resample each outline every .018, then bend it with one shared noise warp: .085 at frequency 2.6, .02 at 11, .007 at 34. Fade the warp to zero at the rim with `1 - r^8`. Shared edges get the same bend, so pieces fit.
+5. Build each piece from 16 rings of the outline, shrunk towards its point, on both skins. Join the skins with a rounded lip at the rim and a rough face at each crack.
+6. Make every fifth outline point a link between the two neighbours. The gold threads hang on these.
+7. Keep the real number of pieces as `count`. Run it in a worker and transfer the arrays.
+
+### Move
+| Moment | Spring stiffness K | Damping |
+|---|---|---|
+| Floating apart | 4 right after a burst, 16 after 1.3 s, times .7 to 1.4 per piece | .8 |
+| In the hand | 210 / (.75 + .35 x lag) | .82 |
+| Sent home | 46 | .75 |
+| Seated | 240 | .55 |
+
+```js
+const D = 2 * Math.sqrt(K) * damp;                    // the same step for place and turn
+v += ((goal - x) * K - v * D) * dt;  x += v * dt;     // dt capped at 33 ms
+const reach = (start) => Math.min(.35, start * .5);   // how near home it seats; start: the furthest it was carried
+```
+
+- **Burst:** speed `(1.7 + 2.6 * exp(-.9 * distance to the blow))`, away from the blow and outwards, plus the push of the finger. Gravity 1.4, floor bounce .3. Multiply `dt` by `slow(t)` from the catalogue. After .86 s hand over to the springs.
+- **Seat** when a homing piece is within .055. Push the neighbours by .05 and light the shared seam.
+- **Last pieces at the back:** if the nearest open one is over 1.45 rad from the front, turn the object at 1.3 rad a second until it is under .9. Wait 1.5 s after the visitor turned it themselves.
+- **Always add** one button that breaks and mends, and a jump to the end state for reduced motion.
+
+## One scene for every page
+
+From the [scene behind every page](catalog.md#one-scene-behind-every-page). Next.js shown; any layout that survives navigation works.
+
+1. **Canvas in the root layout,** `fixed`, `100lvh`, `aria-hidden`, behind `main`. A still picture sits under it. The canvas is transparent until the world says it is ready, and the still layer is then not drawn. [Resize just before a draw](techniques.md#73-resize-a-canvas-just-before-you-draw).
+2. **Start late:** after the first paint, ask a spare canvas for `webgl2` and release it. Only then `import()` the engine. Compile the shaders, draw one frame, then set `html[data-live]`.
+3. **Sections name a stop:** `<section data-stop="work">`. On each path change, read the list and pass it on.
+4. **Position:** `at` is the index of the section whose middle is nearest above the screen's middle, plus the share of the way to the next middle. With a single section it runs from 0 to 1 down the page.
+5. **A stop is plain data,** kept free of three.js so the page can import it: `eye`, `look`, `spin`, `apart`, `gold`, `shift` (share of the screen, desktop then phone), `back` (distance on phones), `room`.
+6. **Blend** two stops with 15% of rest at each end and a smoothstep. Then chase that pose at `1 - exp(-5 dt)`. A page change just sets a new goal.
+7. **Pointer events** go on the window. Ignore controls and the words themselves; everything else may touch the scene. [Claim a finger late](techniques.md#72-claim-a-finger-only-when-it-means-it), so swipes still scroll.
+8. **Loop rule:** run only if not paused, not hidden and not reduced motion. Otherwise a `redraw()` that joins many calls into one frame.
+9. **Clean up** geometry, materials, targets, passes and listeners in `destroy()`, for a lost context.

@@ -3,6 +3,7 @@
 ## 2026-12-25
 
 - New `playbook/ui-effects/`: a catalogue of every animation, feature and playful extra on three of my sites (how each is built, what it costs, fallbacks, bugs and fixes), 94 ideas from the web not built yet, rebuild recipes for the four biggest effects, a 65-entry technique reference, and a watch list with a refresh procedure for agents. Written from source code and articles; nothing was watched in a browser.
+- `playbook/ui-effects/` extended with my software studio's site: 18 catalogue entries (82 in all), rebuild recipes for a breakable object and for one scene behind every page, 11 techniques (76), and a second research round of 13 ideas (106 open; one moved to the catalogue). Read from source, test notes and write-ups; nothing was watched in a browser.
 
 ## 2026-12-24
 

@@ -31,6 +31,7 @@ Checked on 2026-12-25. "Feed" means the rate was counted from the site's RSS tha
 | 23 | [Magic UI](https://magicui.design/) ([repo](https://github.com/magicuidesign/magicui)) | Marketing effects to copy | 10+ commits on 23 Dec |
 | 24 | [CSS demos on YouTube](https://www.youtube.com/@KevinPowell) | CSS, shown step by step | Feed: 23 videos in 60 days |
 | 25 | [three.js forum showcase](https://discourse.threejs.org/c/showcase/7) | New 3D toys and mascots | Feed: 10+ topics, 21 to 24 Dec |
+| 26 | [Microinteractions.dev](https://microinteractions.dev/) ([repo](https://github.com/juandinella/microinteractions.dev), MIT) | Small control effects with timings, keyboard and reduced-motion notes | Not verified; found through Sidebar |
 
 Spares: [Motion examples](https://motion.dev/examples), [GSAP showcase](https://gsap.com/showcase/), [Uiverse](https://uiverse.io/), [One Page Love](https://onepagelove.com/), [The Pudding](https://pudding.cool/), [Mobbin](https://mobbin.com/).
 
@@ -62,7 +63,7 @@ For an agent, about 20 minutes. Nothing runs it on a schedule. Run it before a n
 1. **Read.** The log below for the last date, then the names already in [ideas.md](ideas.md) and both catalogue pages.
 2. **Feeds,** items newer than that date only: 1, 7, 8, 12, 14, 15, 16. Read titles and open at most five.
 3. **Galleries:** 6, 10, 11, then one of 2, 4 or 5. Note interactions, not whole sites.
-4. **Parts:** recent commits of 22 and 23.
+4. **Parts:** recent commits of 22 and 23, and new studies on 26.
 5. **Filter.** Keep at most ten. Each must:
    - not be listed already
    - have a source URL
@@ -82,6 +83,14 @@ Monthly, also look at 3, 9, 13, 17 to 21, 24 and 25. Every quarter, drop sources
 ## Log
 
 Newest first.
+
+### 2026-12-25, second round
+
+- Catalogue: 18 entries from my studio's new site, read from source, making 82. Two recipes and eleven techniques added.
+- Ideas: 13 added, one ("Animated 404") moved to the catalogue as built in its own form, making 106. Eight web searches, then the write-up or study page of each idea was read. No site was watched.
+- Feeds and galleries: 1, 12, 14, 15 and 16, then 6, 10 and 11, and the commits of 22 and 23. 7 and 8 were skipped. 17's feed gave the script no items. 6 and 11 gave titles only, so nothing was taken from them.
+- Links: Codrops refuses plain scripts (403), so its pages were read through a page tool. The demo of "Letters that swell" was not opened. A mixtape maker listed by Sidebar was opened, but its page says too little to describe.
+- Watch list: 26 sources.
 
 ### 2026-12-25
 
