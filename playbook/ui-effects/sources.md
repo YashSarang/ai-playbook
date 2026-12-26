@@ -84,6 +84,14 @@ Monthly, also look at 3, 9, 13, 17 to 21, 24 and 25. Every quarter, drop sources
 
 Newest first.
 
+### 2026-12-25, third round
+
+- Catalogue: 12 entries from the Exchange demo, read from source and from its test notes, making 94. Two older entries (pause, rolling digits) gained a line about it. One recipe added.
+- Ideas: 7 added, making 113. Techniques: 6 added, making 82. All come from the research done before the demo was built. No new search, feed or gallery was used, and no link was opened again.
+- Links: five addresses would trip this repo's secret scan. Four point to the site or the author's page instead, with the article described, and one was left out.
+- Not taken: product pages without a described effect, pages seen only in search results, and chart libraries.
+- Not done: nobody watched the demo while writing this. The watch list is unchanged at 26 sources.
+
 ### 2026-12-25, second round
 
 - Catalogue: 18 entries from my studio's new site, read from source, making 82. Two recipes and eleven techniques added.

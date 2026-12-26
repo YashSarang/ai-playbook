@@ -1,6 +1,6 @@
 # Built effects, part 2: arrivals, scroll, page changes, controls, demos
 
-Part 1 is [catalog.md](catalog.md): it defines the site names (**Portfolio**, **Insurer**, **Startup**, **Studio**) and how sure these notes are. The same limits apply here: read from source on 2026-12-25, not watched in a browser.
+Part 1 is [catalog.md](catalog.md): it defines the site names (**Portfolio**, **Insurer**, **Startup**, **Studio**, **Exchange**) and how sure these notes are. The same limits apply here: read from source on 2026-12-25, not watched in a browser.
 
 Contents: [Shared rules](#shared-rules) · [Arrivals and text](#arrivals-and-text) · [Scroll](#scroll) · [Page and theme changes](#page-and-theme-changes) · [Navigation and controls](#navigation-and-controls) · [Demos and data](#demos-and-data) · [Illustration](#illustration) · [Retired](#retired)
 
@@ -31,7 +31,7 @@ Contents: [Shared rules](#shared-rules) · [Arrivals and text](#arrivals-and-tex
 - **Reuse:** copy the table into a new site's CSS before the first effect.
 
 ### Pause, calm and reduced motion
-- **Where:** Insurer has all three. Studio has pause and reduced motion. Portfolio and Startup have reduced motion only.
+- **Where:** Insurer has all three. Studio and Exchange have pause and reduced motion. Portfolio and Startup have reduced motion only.
 - **Sees:** a pause button on pages with constant movement. Weak devices get a quieter site without asking.
 - **Built:** `motion-toggle.tsx` sets `html[data-motion-paused]` and `aria-pressed`. `html[data-motion-calm]` is set when `navigator.deviceMemory <= 3` or `connection.saveData`. Movement sits inside `@media (prefers-reduced-motion: no-preference)`.
 - **Cost:** two attributes and a few selectors.
@@ -45,6 +45,7 @@ Contents: [Shared rules](#shared-rules) · [Arrivals and text](#arrivals-and-tex
 | Calm | Still play | Off | Still | Off | 240 ms fade | Off or still |
 
 - **Studio:** pause stops the drawing loop itself, not only the movement, and the CSS hovers still work. Touching the toy starts it again. Under reduced motion there is no loop, so the pause button is not shown. A change of the system setting is followed live.
+- **Exchange:** one button stops the clock, the tour, the other members' orders, the points of light and every loop. Trades in progress still finish, and a change of screen still plays. Under reduced motion the tour becomes six still stops, the light moves in half-hour steps and nothing takes longer than a 150 ms fade. The setting is followed live.
 - **Pitfalls:** pausing must release blocks that are still waiting to appear. Portfolio reads the reduced-motion setting once, so a change needs a reload. On Startup, `<MotionConfig reducedMotion="user">` stops transform and layout animation only: opacity, size, `pathLength` and scroll-bound values still move.
 - **Reuse:** all of it, on every site.
 
@@ -126,6 +127,7 @@ String(node).split(/(\s+)/).map(p => /^\s+$/.test(p) ? p
 - **Cost:** short, no library.
 - **Fallbacks:** figures on screen at load stay still. No roll under reduced motion or pause.
 - **Pitfalls:** wait for the parent's arrival, or it rolls while invisible. Clip only digit cells, because commas hang lower. Do not roll years, "24/7" or phone numbers. Never roll an invented figure.
+- **Exchange's version:** `ui/Figure.tsx`, for figures that change while you watch. Each digit is a column of 0 to 9 moved by `translateY(-n * 10%)` in 1100 ms, with the real number as hidden text. Key the digits from the right, so 99 to 100 adds one in front. Its figures are demo data and labelled so.
 - **Reuse:** drop-in for real numbers.
 
 ```js
@@ -400,6 +402,21 @@ new MutationObserver(recolor).observe(document.documentElement, { attributeFilte
 - **Pitfalls:** by day a dark room can come up behind dark words, so the [text halo](#text-halo-over-a-moving-scene) is denser. Measure contrast in both.
 - **Reuse:** the pattern, with the [theme that recolours every scene](#theme-that-recolours-every-scene).
 
+### Two palettes with fixed meanings
+- **Where:** Exchange. Dark ("After rain") and light ("Washed morning").
+- **Sees:** deep wet teal or pale washed blue. In both, ochre is selling, blue is buying and pink is "written to the record". No other meaning in the data has a colour.
+- **Built:** nine variables in `globals.css` under `html[data-theme]`; the scene has its own key frames per theme. Failure, warning and held money use an icon, words and a hatch, not a new hue.
+
+| | Ground | Text | Sell | Buy | Sealed | Main button |
+|---|---|---|---|---|---|---|
+| Dark | `#14303d` | `#f3f1e4` | `#cc8a14` | `#4c93dc` | `#db5c93` | `#f6b73c` |
+| Light | `#cfe3e8` | `#12303b` | `#b56c00` | `#1f6fc4` | `#b23268` | `#12303b` |
+
+- **Cost:** none to speak of.
+- **Fallbacks:** a script in the head sets the theme before the first paint: the saved choice, else the system setting. Storage is wrapped in `try`. In forced colours the lost marks were put back, but a light forced palette was not looked at.
+- **Pitfalls:** a wrong character in the seal check was boxed in the "sealed" pink. Fix: use the text colour. Text over the scene needs a solid panel behind it.
+- **Reuse:** give each data colour one meaning and write it down. Blue and ochre also avoid relying on red against green.
+
 ### No preloader
 - **Where:** Portfolio.
 - **Sees:** no spinner, skeleton or route transition. The backdrop fades in over 1 s, and the hero shows a plain image until its scene is ready.
@@ -532,6 +549,15 @@ new IntersectionObserver(mark, { rootMargin: "-50% 0px" });   // the row that cr
 | Glass nav pill that floats over the page | Portfolio | Items invert on hover |
 | My local time in the footer | Portfolio | `toLocaleTimeString` with a time zone, every 10 s |
 
+### Day curve that moves the hour
+- **Where:** Exchange, Overview.
+- **Sees:** two lines, made and used, drawn up to now. Drag along them, or use the arrow keys, and the hour, the light on the row and the figures follow.
+- **Built:** `overview/DayCurve.tsx`. An SVG clipped at the present minute, with a full-size range input on top, in steps of 15 minutes. `aria-valuetext` reads the time and both rates.
+- **Cost:** one component, no chart library.
+- **Fallbacks:** it is a real input, so the keyboard works. It is disabled during the tour, which owns the clock, and says so.
+- **Pitfalls:** starting a vertical scroll on the curve changed the hour. Fix: `touch-action: pan-y`, and hold a touch's value back until the finger moves 8 px sideways or lifts; a cancelled touch changes nothing. Tried with emulated touch only.
+- **Reuse:** the range input over a drawing, for any scrubber.
+
 ## Demos and data
 
 ### Self-running demos
@@ -602,6 +628,66 @@ useEffect(() => animate(mv, v, { duration: .5 }).stop, [v]);
 - **Fallbacks:** chips replace the graph on phones.
 - **Pitfalls:** it redraws each time it returns to view.
 - **Reuse:** for real relationships only.
+
+### Guided tour: run one day
+- **Where:** Exchange, one button on the first screen.
+- **Sees:** a whole day in six stops: start, the day passes, readings and issue, a trade, retire, seal. A panel at the foot has one caption, a six-part progress track, and Pause, Back, Next and Skip. It ends with three choices: check the seal, trade another day, look around.
+- **Built:** `engine/tour.ts` is a plain list: per stop a length (4, 12, 8, waits, 8 and 6 s), clock times and timed steps. It drives the same engine as the real screens, so nothing is a recording. Going back restores the state saved on arrival. The tour changes the route itself; the scene stays.
+- **The visitor acts once:** the trade stop waits. After 20 s it also offers "Do it for me". It never places an order unasked, and "Next" goes on without one.
+- **Cost:** about 180 lines for the engine part, no tour library.
+- **Fallbacks:** reduced motion: six still stops, moved by "Next". Without JavaScript the demo does not work (left out on purpose).
+- **Pitfalls:**
+  - The panel covered the row at the stops where the row was the point. Fix: a largest height for the panel (`--tour-h`), and the scene gets the room that is left. On a phone on its side the panel stands beside the scene.
+  - Tab scrolled the scene off the screen, because of scroll padding under a sticky panel. Fix: no padding while the tour runs, and a scroll margin on the page's own controls.
+  - A button that became disabled dropped the keyboard focus. Fix: move the focus to the panel.
+  - The page widened for half a second when the stamp animated from 1.15 scale. Fix: `overflow-x: clip` on the panel.
+  - The bill grew again while the clock ran on. Fix: count the whole day once the readings are in.
+  - Open: the layout depends on `:has()`, and Safari and Firefox were not tried. The whole tour was not run again after the fixes.
+- **Reuse:** the best way I have to explain a product in about a minute. Keep the one action that belongs to the visitor.
+
+### One demo, many data packs
+- **Where:** Exchange, a switch in the header with five domains.
+- **Sees:** the same demo becomes another market: houses with solar panels, factories with a chimney, sites with cooling units, water tanks, or houses with a charger. Words, units, prices, members and captions change with it.
+- **Built:** `packs/types.ts`. A pack is one file of plain data without functions: unit, money, words, members, a day of readings, orders, tour captions and sources. Three kinds of figure and one optional small feature are enough for the drawing. The rule: no component contains a domain word.
+- **Cost:** one file and one line in a list per domain.
+- **Fallbacks:** the switch is a native `<select>`.
+- **Pitfalls:**
+  - Two packs shared one drawing and a third had nothing of its own. Fix: the small feature.
+  - The flag floated above a saw-tooth roof. Fix: each roof says where a flag stands.
+  - Set the units per storey and per point of light in each pack, or one of them looks empty.
+  - Open: on a Mac, typing a letter on the closed switch changes the domain at once and starts a fresh day. Long names are cut on phones.
+- **Reuse:** any product sold to several industries. Each price in a pack names its source or says "illustrative".
+
+### A trade in three honest states
+- **Where:** Exchange, Market and the tour.
+- **Sees:** a dashed link creeps between buyer and seller (held), turns pink and breathes (recorded), then goes quiet as the points of light cross (settled). A failed trade falls slack and fades, and the words say the money is free again.
+- **Built:** `TradeTrack.tsx`, `StateMark.tsx` and the thread styles. Held 1.4 s, recorded 1.6 s. The screen prints that these delays are simulated. Held money is hatched in the account. A button shows the failure on purpose.
+- **Cost:** two SVG paths per trade.
+- **Fallbacks:** each state is a mark plus a word, and one live region reads it out. Pause does not stop a trade, so nothing hangs.
+- **Pitfalls:** celebrate at settled, not at matched. A double click placed two orders (fixed). An order that returned after a failure left buy and sell crossed. Fix: match it again.
+- **Reuse:** any action that is asked for, confirmed and then done, such as a payment or a booking.
+
+### The day folds into one sealed line
+- **Where:** Exchange, last stop of the tour.
+- **Sees:** the houses flatten one after another from both ends to the middle. A pink line rules itself along the ground, "Sealed" is stamped, and the day's seal unrolls beside it.
+- **Built:** `scene.module.css`. `scaleY(.012)` in 520 ms, 70 ms apart. The line is `stroke-dashoffset` over 900 ms with `pathLength="1"`. The stamp takes 380 ms after 700 ms, from 1.9 scale. The text opens with `clip-path`.
+- **Cost:** CSS only.
+- **Fallbacks:** reduced motion: the finished line and stamp appear at once.
+- **Pitfalls:** flattened houses stayed as grey dashes on the line. Fix: fade each one out as it arrives. The seal was printed twice, once over two lines. Fix: one line, cut with an ellipsis, and the full text on the Audit screen.
+- **Reuse:** closing a period, a batch or a document.
+
+### Check this yourself: a seal the browser recomputes
+- **Where:** Exchange, Audit.
+- **Sees:** a record and its 64-character seal. "Check this yourself" computes the seal again, and the characters arrive left to right under the stored ones. "Change one number" edits a copy: the seal changes and each different character is boxed.
+- **Built:** `lib/seal.ts`, `audit/Check.tsx`, `Compare.tsx`. Real SHA-256. The engine makes seals with its own small version, because it needs them inside one state change; the check uses `crypto.subtle`, a second calculation. A day's record holds the previous day's seal. Characters arrive 10 ms apart, 200 ms each.
+- **Cost:** about 65 lines for the hash, no library.
+- **Fallbacks:** the verdict is in words with an icon, in a live region. Reduced motion shows it at once. `crypto.subtle` needs `https` or `localhost`; elsewhere the check falls back to the engine's own code, so it is no longer independent.
+- **Pitfalls:**
+  - Typing starts a second calculation before the first ends. Fix: ignore an answer that is not for the latest text.
+  - Seals wrapped with two characters alone on the last line. Fix: a `<wbr>` after every 8 characters, and `text-wrap: balance`.
+  - The record's title carried a version number that read as a day number. Fix: write "format 1".
+  - Limit: record and seal both live in this browser's memory. It shows how a seal works, not that an operator is honest. A real one must be kept where the operator cannot edit it.
+- **Reuse:** receipts, contracts, audit trails. Method: [technique 78](techniques.md#78-hash-in-the-browser).
 
 ## Illustration
 

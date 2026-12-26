@@ -1,11 +1,11 @@
 # Ideas from the web, not built yet
 
-Collected on 2026-12-25, in two rounds. Strongest first in each group. When you build one, move it to [catalog.md](catalog.md) or [catalog-motion.md](catalog-motion.md).
+Collected on 2026-12-25, in three rounds. Strongest first in each group. When you build one, move it to [catalog.md](catalog.md) or [catalog-motion.md](catalog-motion.md).
 
 **How sure this is.** Nobody opened these sites in a browser. What happens comes from write-ups, mostly by the sites' own makers, read through a tool that summarises pages. Recheck numbers before quoting. "Search only" means only a search result or listing line was seen. Effort and "suits" are opinions.
 
 - **Effort:** S is under a day, M is 1 to 3 days, H is a week or more, for one developer.
-- **Suits:** Portfolio, Insurer and Startup are defined in [catalog.md](catalog.md). Studio is my software studio's site, now built, so check its entries before adding to it.
+- **Suits:** Portfolio, Insurer and Startup are defined in [catalog.md](catalog.md). Studio is my software studio's site, now built, so check its entries before adding to it. Exchange is its product demo, also built.
 - **Source:** the first link is the site, the second the write-up. Where a write-up's address trips this repo's secret scan, the link goes to that day's archive page, which lists the post.
 - Take the idea, never the code or assets, unless the licence allows it.
 
@@ -74,6 +74,7 @@ Collected on 2026-12-25, in two rounds. Strongest first in each group. When you 
 | Desk as navigation | The computer links to work, a photo frame to about; hovering shows where each goes | Spline 3D scene | M | Portfolio | [ultragrid.studio](https://ultragrid.studio/), [write-up](https://tympanus.net/codrops/2026/09/30/ultragrid-portfolio/) |
 | Globe of projects | Swipe a globe; it settles on one project with a magnetic stop | three.js, orthographic camera | H | Studio | [goodgrowth.com](https://goodgrowth.com), [write-up](https://tympanus.net/codrops/2026/08/27/) |
 | Curved carousel | Projects sit on half an oval and stretch when moving fast | Trigonometry and a TSL shader | M to H | Studio | [mathiasadolfsson.dev](https://mathiasadolfsson.dev), [write-up](https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/) |
+| Manual as navigation | A machine's manual is the menu, and a designed data screen takes over when the live picture fails | Not stated | M to H | Studio, Exchange | [Stripe holiday site](https://www.awwwards.com/sites/stripe-bfcm-machine) (gallery page) |
 
 ## Pointer
 
@@ -165,6 +166,7 @@ Collected on 2026-12-25, in two rounds. Strongest first in each group. When you 
 | Hidden retro mode | After a first visit to the site's dream game, a pixel shard sometimes drifts by; click it for an 8-bit version of that game. On phones, hold a shard until it cracks to enter the dream | Canvas 2D | H | Portfolio | [daikifujita.com](https://daikifujita.com/), [write-up](https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/) |
 | Golf-course portfolio | Case studies are holes, with a playable first tee | Canvas, WebGL, Blender | H | Portfolio | [andrewreff.com](https://andrewreff.com/projects/a-portfolio-that-talks-back) |
 | Webcam game | Steer by leaning and crouching. The camera prompt is a hurdle | Body tracking | H | Portfolio | [prea-kitesurf](https://prea-kitesurf.pages.dev/), [write-up](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) |
+| Toy market you can steer | Change how orders arrive, send your own, and watch the order book answer. It teaches the book by play | Small simulation, SVG or canvas | M | Portfolio, Exchange | [order book model](https://nikhedonia.net/articles/order-book-model) |
 
 ## Sound
 
@@ -208,6 +210,11 @@ Off until asked for, with a mute that is remembered and a pause when the tab is 
 | Contribution skyline | Each day of code contributions is a tower | Data-driven 3D, or a flat SVG | H, M flat | Portfolio | [git.gp](https://www.git.gp/), [write-up](https://tympanus.net/codrops/2026/12/23/new-on-the-creative-web-2/) |
 | Stack price counter | Cards swap tools and the total counts to the price of the stack. Real prices only | Tween | S | Startup | [loopsii.com](https://loopsii.com), [write-up](https://tympanus.net/codrops/2026/11/28/loopsii/) |
 | Faders with real units | Drag a fader; the readout is in real units and clicks at stops | Web Audio | M | Startup, Portfolio | [dkton.at](https://dkton.at), [write-up](https://tympanus.net/codrops/2026/11/12/dkton/) |
+| Order book you can grab | Drag your own block along the price axis to set the price and pull its top to set the amount; the form stays in step. In a laboratory experiment people strongly preferred point-and-click ordering on a drawn book | Pointer events on SVG, with the form as the keyboard way | M | Exchange | [Cambridge Core](https://www.cambridge.org/core) (an experiment on drawn order books; first 60% read; the full address trips the scan) |
+| Limit slider that says how likely | Two sliders set your price limits, and a note says how likely a trade is at that limit. From a field project with a real local market | Range inputs and one sentence | S | Exchange, Startup | [field study](https://ar5iv.labs.arxiv.org/html/1905.07242) |
+| Heat trail of the order book | Time runs across, price up. Brightness shows how much waited at each price, dots show trades by size | Canvas 2D | M | Exchange, Portfolio | [bookmap.com](https://bookmap.com/) (their guide to market depth) |
+| Flow only when something flows | Lines between parts appear only while there is a flow, and a part changes side when the direction turns | SVG | S to M | Exchange | [openHAB forum](https://community.openhab.org/) (thread 169412, an energy flow widget) |
+| Check one row without seeing the rest | The browser recomputes hashes step by step from one row up to a published root; flip a bit and it is rejected. It proves nothing if one party supplies row, proof and root | Merkle tree, Web Crypto | M | Exchange | [Merkle proof demo](https://github.com/systemslibrarian/crypto-lab-merkle-proofs) |
 
 ## Phones
 

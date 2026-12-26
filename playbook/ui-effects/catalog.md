@@ -2,7 +2,7 @@
 
 Every effect of these kinds that my sites already have. Part 2, [catalog-motion.md](catalog-motion.md), covers arrivals, scroll, page changes, controls and demos. [recipes.md](recipes.md) has the numbers to rebuild the biggest ones.
 
-**How sure this is.** Written on 2026-12-25 from the source code, commits and code comments. Nobody watched the effects while writing this, so every "Sees" line is read from code. Browser, phone and Safari behaviour, frame rates and sound quality are not verified unless a line says so. **Studio** was added later the same day, from a working copy that was still being edited. For it I also saw five still screenshots and used its builders' test notes (headless Chrome on one Mac): no real phone, Safari or Firefox.
+**How sure this is.** Written on 2026-12-25 from the source code, commits and code comments. Nobody watched the effects while writing this, so every "Sees" line is read from code. Browser, phone and Safari behaviour, frame rates and sound quality are not verified unless a line says so. **Studio** was added later the same day, from a working copy that was still being edited. For it I also saw five still screenshots and used its builders' test notes (headless Chrome on one Mac): no real phone, Safari or Firefox. **Exchange** was added last, from source and from its test notes (headless Chrome on one Mac, imitated phones). Nobody watched it in a browser while writing this. Each of its fixes was confirmed on its own case, some only by reading the code; the demo was not tested again as a whole. Nobody tried a real phone, Safari, Firefox or a screen reader.
 
 | Name used here | Site | Stack |
 |---|---|---|
@@ -10,6 +10,7 @@ Every effect of these kinds that my sites already have. Part 2, [catalog-motion.
 | **Insurer** | An insurance company website. Private repo. Whether the version read here is live is not verified | Next.js, plain CSS motion, no animation library |
 | **Startup** | My startup's marketing site. Private repo | Next.js, React, the `motion` library |
 | **Studio** | My software studio's site. Private repo. Not live when this was written. Paths are under `src/` | Next.js 16, React 19, three.js 0.188, plain CSS, no animation library |
+| **Exchange** | A product demo of my software studio: members of a closed group trade a metered unit. All data is invented and labelled as demo data. Private repo. Not hosted when this was written. Paths are under `src/` or `src/components/` | Next.js 16, React 19, SVG, Canvas 2D, plain CSS, no animation library, no backend |
 
 Contents: [Backgrounds and scenes](#backgrounds-and-scenes) · [Pointer and touch](#pointer-and-touch) · [Characters, games and rewards](#characters-games-and-rewards) · [Sound](#sound)
 
@@ -203,6 +204,73 @@ float line(vec2 p, bool ring){ float r2 = dot(p,p);
   return ring ? sqrt(r2) : (p.y + .55*sin(p.x*.42+.6) + .22*sin(p.x*.93+p.y*.35)) * (1. - R*R/r2); }
 // the furrows are sin(line(...) * 23.)
 ```
+
+### Row of members, where height is quantity
+- **Where:** Exchange, every screen. Half the screen high on Overview and Market, a thin strip on the screens where people read.
+- **Sees:** 12 houses in front elevation, one per member. Each is as tall as the units that member holds. Storeys that are measured but not issued yet are dashed outlines, and turn solid when issued. The visitor's house carries a flag.
+- **Built:** `scene/Scene.tsx`, `Figure.tsx`, `geometry.ts`. SVG in the root layout, so it never unmounts. A wall is a box 1 px high stretched with `scaleY`; storeys, windows and roof travel with `translateY`, 600 ms. One storey is a fixed number of units, printed under the scene beside a drawn mark of that height. A figure is 66% of its plot, 66 px at most.
+- **Cost:** SVG and CSS, no library. React draws the row again only when a member's numbers change, not on each frame. Weight and frame rate were not measured.
+- **Fallbacks:** the scene is `aria-hidden`, and an HTML table on Overview gives the same numbers. The server draws a first picture at 1200x420. Reduced motion: changes are at once, with a 150 ms fade.
+- **Pitfalls:**
+  - Houses grew while their units fell, because the scale followed the tallest present holding. Fix: fix the scale for the day, from the opening balance plus everything that can be issued.
+  - A part-issued storey looked not issued at all. Fix: draw each window and floor line by the part it stands in.
+  - Everyone has a ground floor that stands for nothing. Fix: the key says "Ground floor: not counted".
+  - The figures were at first only in the hidden scene. Fix: the table.
+  - A stage 1 px wide for a moment can give negative widths. Fix: never plan for less than 240 px.
+- **Reuse:** any group whose members each hold an amount. Front elevation gives all of them one baseline, so heights compare fairly.
+
+### Light of the simulated hour
+- **Where:** Exchange, behind and on the row.
+- **Sees:** dawn, noon, dusk and night pass over the row. Sun and moon cross, shadows swing, walls are lit from the sun's side, windows and lamps come on. Drag the day's curve and the light follows.
+- **Built:** `scene/Sky.tsx`, `hourVars()` in `geometry.ts`, `scene.module.css`. The colours are key frames of a paused CSS animation 1440 s long, one second per minute of the day. `--minute` picks the moment through a negative delay. `@property` makes the colours blend. Sunrise is minute 350, sunset 1110. Each theme has its own key frames.
+- **Cost:** 11 CSS variables on one element, written only when the clock has moved 0.2 minutes. Never React state.
+- **Fallbacks:** reduced motion: the light steps every 30 simulated minutes, and follows the visitor's own drag at once. Text outside the scene never changes with the hour, so its contrast does not depend on the clock.
+- **Pitfalls:**
+  - The scale mark and dashed storeys vanished at dusk (down to 1.03 to 1), because their colour faded from light to dark through the sky's own brightness. Fix: jump between the two colours, and put a thin line of the opposite colour around them.
+  - The site's reduced-motion rule shortens all animations, which would end this one. Fix: exempt it; here it is only a colour table.
+  - Order blocks were below 3 to 1 against some skies. Fix: a light line outside the dark edge (no new measurement found).
+  - Open: the scene has no check for being off screen, and every data pack has the same daylight.
+- **Reuse:** the paused-animation trick suits anything with many colours and one dial. Method: [technique 77](techniques.md#77-many-colours-from-one-dial).
+
+```css
+@property --sky-a { syntax: "<color>"; inherits: true; initial-value: #17374b; }
+.scene { animation: day 1440s linear both paused; animation-delay: calc(var(--minute) * -1s); }
+```
+
+### Row that sorts itself into the order book
+- **Where:** Exchange, on opening the Market screen and at the trade stop of the tour. The site's one showpiece.
+- **Sees:** the houses sink into the ground. Price ticks draw along the road and the visitor's own house walks to its price. Then blocks rise, nearest the middle first: buyers on the left, sellers on the right. The gap between them is the spread, lit and labelled. Leaving plays it the other way.
+- **Built:** `Scene.tsx`, `Book.tsx`, `bookPlan()` in `geometry.ts`. Three stages in 1.2 s: sink 240 ms, walk 400 ms from 300 ms, rise 320 ms from 700 ms. All CSS transitions on `transform`. Every price step has a plot, empty ones too, so distance along the road is true distance in price.
+- **Cost:** transforms only; one block per side and price step, 25 steps at most on phones and 40 on wide screens.
+- **Fallbacks:** the price ladder beside it is a real table. Reduced motion: the new arrangement appears at once.
+- **Pitfalls:**
+  - A trading pair covered the block at the next price. Fix: narrower blocks when a neighbour is there.
+  - Order blocks and the visitor's house must share one scale, or the picture lies.
+  - Open: a very wide book is cut. The scene says so on wide screens, not on phones.
+  - Open: half units show windows cut at the ground.
+- **Reuse:** any set of things that is also a chart. Numbers: [rebuild recipe](recipes.md#row-that-sorts-into-a-chart).
+
+### Named members sink, anonymous blocks rise
+- **Where:** Exchange, inside the sort above.
+- **Sees:** nobody's house walks to a price except your own. The blocks are totals per price, with no names.
+- **Built:** members and blocks are separate elements. Members move below the ground line behind a clip path; blocks are built from the ladder's price levels, which hold quantities and no member ids. Only the visitor's figure exists in both arrangements.
+- **Cost:** a second set of shapes.
+- **Fallbacks:** the ladder table also says that other members stay unnamed.
+- **Pitfalls:** if a named house walked to its price, everyone would see what that member will pay. Open, read from code: in the row view the link of light still joins the two real houses of a trade.
+- **Reuse:** decide who may learn what before you animate identity. A smooth morph is also a disclosure.
+
+### Countable points of light
+- **Where:** Exchange, when a trade settles.
+- **Sees:** points of light stream along an arc from the seller's roof to the buyer's, and the buyer's windows light up.
+- **Built:** `scene/motes.ts`, Canvas 2D over the SVG. One point is a fixed number of units, printed in the key. Speed is always 460 px/s, so only the count says how much moved. A point leaves every 38 ms, faster for large trades so that all have left in 1.5 s. The curve is resampled to 61 evenly spaced points. One glowing dot is drawn once and stamped.
+- **Cost:** the loop runs only while points are in the air. Pixel ratio capped at 2, time step at 50 ms.
+- **Fallbacks:** reduced motion or paused: no points; the finished link stays for 1.5 s. The trade's state is in words either way.
+- **Pitfalls:**
+  - One data pack sent only 3 points and the effect was gone in 0.6 s. Fix: a smaller value per point, so the same trade sends 30.
+  - The stream crossed the visitor's flag and hid its word. Fix: end the arc at the tip of the pole, and raise it at least 150 px (90 on phones).
+  - Fade a glow to its own colour at zero strength. Plain `transparent` can grey the edge.
+  - Clear the points on a resize or a new arrangement, and still call their "done".
+- **Reuse:** `motes.ts` is about 175 lines and needs only a curve. Most [home-energy cards](https://github.com/flixlix/power-flow-card-plus) change the speed instead, which nobody can count.
 
 ## Pointer and touch
 

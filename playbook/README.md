@@ -3,6 +3,9 @@
 My working setup as a solo founder (an AI platform for insurance broking) who also does quantitative-finance research. It's written for me, so I can rebuild it, and for anyone who asks what I use. The rest of the playbook:
 
 - [workflows.md](workflows.md): the loops I repeat every week
+- [orchestration.md](orchestration.md): running many agents: roles, briefs, checks, costs
+- [landing-and-docs.md](landing-and-docs.md): getting a large build live, and keeping documents and skills current
+- [research-rigour.md](research-rigour.md): rules for research and data work
 - [prompts.md](prompts.md): phrasings that work
 - [tokens.md](tokens.md): keeping cost and limits under control
 - [avoid.md](avoid.md): what has gone wrong, and the rule each failure produced
@@ -16,12 +19,14 @@ My working setup as a solo founder (an AI platform for insurance broking) who al
 3. **Context is the product.** One `AGENTS.md` per repo is read by every agent (`CLAUDE.md` just says `@AGENTS.md`). Per-repo knowledge graphs replace "go read the codebase", and Notion is the source of truth for decisions.
 4. **Measure, don't trust.** Token-saving tools, model choices and claimed speedups all get checked against my own numbers.
 5. **No made-up data.** Anything assumed is written down as an assumption and marked for review.
+6. **Size the process to the job.** A prototype gets a light build and a short check. The full procedure is for work that ships to clients or the public ([orchestration.md](orchestration.md#size-the-process-to-the-job)).
+7. **Optimise everything.** Less code, fewer steps, fewer tokens, less to read. Look for better tools and patterns on a schedule ([tech watch](workflows.md#12-tech-watch)), not by chance.
 
 ## Tool per job
 
 | Job | Tool | Why |
 |---|---|---|
-| Coding, research engineering, multi-day projects | **Claude Code** (terminal), Opus by default | Best at long, multi-step work. Plugins, hooks and subagents make it mine |
+| Coding, research engineering, multi-day projects | **Claude Code** (terminal): Fable orchestrates, Opus subagents build | Best at long, multi-step work. Plugins, hooks and subagents make it mine |
 | Reading or editing files next to the agent, quick second opinion | **Antigravity IDE** (free plan) | An editor view of the same repo. Its own agent gives a free second opinion; the paid models are locked on the free plan |
 | Planning, strategy, "how do I set this up" questions, docs and slides | **claude.ai** (web/desktop), artifacts, Claude Docs | Better for thinking out loud than a terminal. Connectors reach Notion and Google |
 | Bulk reading (papers, many files) | Claude Code **Haiku subagents** in parallel | Cheap and parallel. See [workflows.md](workflows.md#3-haiku-fan-out-for-bulk-reading) |
@@ -33,9 +38,12 @@ My working setup as a solo founder (an AI platform for insurance broking) who al
 
 ## Models (Claude Code)
 
-- **Opus**: the default for planning, code and anything multi-step.
-- **Fable**: quick, cheap turns, or when Opus limits are getting close.
-- **Haiku**: only for bulk subagents (one file or paper per agent).
+- **Fable**: the strongest and the costliest. It orchestrates: plans, writes briefs, reads reports, verifies and commits. As a subagent, only for extremely important work.
+- **Opus**: subagents that build, in parallel.
+- **Sonnet**: subagents for mechanical work and web look-ups.
+- **Haiku**: only for bulk reading (one file or paper per agent).
+
+Set the model and the effort on every subagent call, or the agent inherits the costly one. Details: [orchestration.md](orchestration.md#who-does-what).
 
 ## Two Claude accounts
 

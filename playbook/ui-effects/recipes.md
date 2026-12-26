@@ -1,10 +1,10 @@
 # Rebuild recipes
 
-The numbers and structure needed to rebuild the biggest effects without the original code. Why each exists, its cost and its bugs are in the catalogue: [swarm](catalog.md#particle-swarm-story), [game](catalog.md#beat-the-spread-a-one-button-trading-game), [scorecard](catalog.md#shareable-scorecard), [page wave](catalog-motion.md#page-change-wave), [arrivals](catalog-motion.md#arrival-system). The last two recipes come from Studio and link to their entries.
+The numbers and structure needed to rebuild the biggest effects without the original code. Why each exists, its cost and its bugs are in the catalogue: [swarm](catalog.md#particle-swarm-story), [game](catalog.md#beat-the-spread-a-one-button-trading-game), [scorecard](catalog.md#shareable-scorecard), [page wave](catalog-motion.md#page-change-wave), [arrivals](catalog-motion.md#arrival-system). The last three recipes, two from Studio and one from Exchange, link to their entries.
 
 **How sure this is.** Values were copied from the source on 2026-12-25. These sketches were not built or watched in a browser. The wave generator was run in Node and matches the shipped polygons.
 
-Contents: [Particle hero](#particle-hero) · [One-button game and card](#one-button-game-and-card) · [Page-change wave](#page-change-wave) · [Arrival system](#arrival-system) · [Breakable object](#breakable-object) · [One scene for every page](#one-scene-for-every-page)
+Contents: [Particle hero](#particle-hero) · [One-button game and card](#one-button-game-and-card) · [Page-change wave](#page-change-wave) · [Arrival system](#arrival-system) · [Breakable object](#breakable-object) · [One scene for every page](#one-scene-for-every-page) · [Row that sorts into a chart](#row-that-sorts-into-a-chart)
 
 ## Particle hero
 
@@ -253,3 +253,39 @@ From the [scene behind every page](catalog.md#one-scene-behind-every-page). Next
 7. **Pointer events** go on the window. Ignore controls and the words themselves; everything else may touch the scene. [Claim a finger late](techniques.md#72-claim-a-finger-only-when-it-means-it), so swipes still scroll.
 8. **Loop rule:** run only if not paused, not hidden and not reduced motion. Otherwise a `redraw()` that joins many calls into one frame.
 9. **Clean up** geometry, materials, targets, passes and listeners in `destroy()`, for a lost context.
+
+## Row that sorts into a chart
+
+From the [row that sorts itself into the order book](catalog.md#row-that-sorts-itself-into-the-order-book). Plain SVG and CSS transforms; React only sets positions. All positions are pixels from the ground line, up is negative.
+
+### Layout
+1. **Stage:** measure it with a `ResizeObserver` and draw in the same task. Turn transitions off until 80 ms after the first measurement, so the first picture does not fly in.
+2. **Row:** `pitch = width / members`, figure `min(.66 * pitch, 66)` wide, `x = left + pitch * (i + .5)`.
+3. **Scale:** units per storey are fixed. Room is made for 2, 3, 4, 6, 8, 11, 15, 20, 28, 40, 60 or 90 storeys, the first that fits the day's tallest. So the scale jumps rarely.
+4. **Chart axis:** one plot per price step, empty ones included. Round the ends out to a multiple of 5, show at least 10 steps, and at most 40 (25 on phones) around the middle of the gap. Keep 96 px at the right (58 on phones) for a visitor with no order.
+5. **Blocks:** `min(.74 * pitch, 54)` wide, in 84% of the free height. The rest is for the arc of a trade.
+6. **Price labels:** name every 1st, 2nd, 5th or 10th step, the first that leaves about 7 px per character.
+
+### Order of layers
+Sky, members, blocks, all clipped at the ground line. Then the road, labels, the visitor's figure, the links and the canvas. Members and blocks can so sink out of sight without fading.
+
+### Timing
+| Stage | What | Duration | Starts |
+|---|---|---|---|
+| 1 | Members sink, `cubic-bezier(.5,0,.9,.5)` | 240 ms | `rank * 60` ms; rank is the distance from the visitor, 0 to 1 |
+| 2 | The visitor walks, `cubic-bezier(.65,0,.35,1)` | 400 ms | 300 ms |
+| 2 | Price ticks draw, left to right | 160 ms | 300 ms, plus up to 240 |
+| 3 | Blocks rise, `cubic-bezier(.2,.8,.2,1)` | 320 ms | 700 ms, plus `rank * 180`; rank 0 is the best price |
+
+Back is the same with the roles swapped. Trees and labels return at 850 ms.
+
+```css
+.scene[data-moving="true"][data-book="true"] .block {   /* data-moving is set for 1300 ms */
+  transition: transform 320ms var(--ease-out); transition-delay: calc(700ms + var(--rank) * 180ms); }
+```
+
+- **Two sets of timings:** the slow, delayed ones apply only while `data-moving` is set. A later change of one order uses a plain 450 ms.
+- **Blocks slide up out of the ground** at full length, so their windows never stretch.
+- **The walk:** a Web Animation on an inner group, 420 ms, three steps of 5 px and up to 3 degrees of lean. Skip it for moves under 12 px.
+- **Interrupting:** CSS transitions turn round from where they are, so a quick change of screen needs no code (judgement, not tested).
+- **Reduced motion:** no transition on `transform`; opacity fades in 150 ms at most.

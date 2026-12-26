@@ -1,7 +1,21 @@
 # Changelog
 
+## 2026-12-27
+
+- `AGENTS.md`: five standing rules added (optimise in everything, documentation in its own folder, skills and docs at the real state, tech watch, feed lessons back here).
+- `claude/profile-preferences.md`: brought back in sync with that section; it also lacked the 2026-12-25 lines. `restore/claude-account.md`: paste it again on both accounts when it changes.
+- New `playbook/landing-and-docs.md`: checks before a merge that deploys, upgrade rehearsal, stacked pull requests, documentation, skills and agent files.
+- `playbook/orchestration.md`: fuller contract and brief, parallel builders in one repository, a reviewer who tries to break a locked rule, limits of a fake model, decisions recorded in my words.
+- `playbook/workflows.md`: workflow 12, tech watch; landing step in workflow 7.
+- `playbook/avoid.md`: 4 rows. `playbook/tokens.md`: effort per agent, noisy error streams. `playbook/deploy-pipeline.md`: pointer to the new page. `playbook/README.md`: index and principle 7.
+
 ## 2026-12-25
 
+- New `playbook/orchestration.md`: how I run a job with many agents (who does what by model, sizing the process to the job, phases, briefs, author and checker kept apart, one test round on request, changing the orchestrating model, costs observed). Taken from a long session on my sites and a product demo, and from a hand-over file of a research project.
+- New `playbook/research-rigour.md`: rules for research and data work (tests fixed and proved before the run, statistics simulated first, data checks, held-out data, specification edits, controls, decisions and documents).
+- `playbook/avoid.md` (20 rows), `playbook/prompts.md` (9 patterns) and `playbook/workflows.md` (waiting-loop rules; workflows 7 to 11: orchestrated build, site redesign, client proposal to product demo, merging two repositories with both histories, housekeeping check) extended. `playbook/tokens.md` gained habits 8 to 14. `playbook/README.md`: model roles corrected (Fable orchestrates, Opus builds, Sonnet for look-ups, Haiku for bulk reading). `AGENTS.md`: four lines on roles, testing on request, sizing the process, and asking before stopping a process.
+- `playbook/ui-effects/` extended with a product demo of my software studio: 12 catalogue entries (94 in all), a recipe for a row that sorts into a chart, 7 ideas (113) and 6 techniques (82). Read from source and test notes; nobody watched the demo while writing.
+- Terminal efficiency rules added to `playbook/tokens.md` (12 rules on listing, searching, file, log, test and Git output), with a one-line pointer in `AGENTS.md`.
 - New `playbook/ui-effects/`: a catalogue of every animation, feature and playful extra on three of my sites (how each is built, what it costs, fallbacks, bugs and fixes), 94 ideas from the web not built yet, rebuild recipes for the four biggest effects, a 65-entry technique reference, and a watch list with a refresh procedure for agents. Written from source code and articles; nothing was watched in a browser.
 - `playbook/ui-effects/` extended with my software studio's site: 18 catalogue entries (82 in all), rebuild recipes for a breakable object and for one scene behind every page, 11 techniques (76), and a second research round of 13 ideas (106 open; one moved to the catalogue). Read from source, test notes and write-ups; nothing was watched in a browser.
 

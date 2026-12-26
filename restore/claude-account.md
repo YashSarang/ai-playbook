@@ -21,7 +21,7 @@ Turn on: docs, google-workspace, xlsx, pptx, pdf, docx, deep-research, skill-cre
 ## 4. Settings
 
 - Preferred browser: **built-in**.
-- Profile preferences: paste from [`../claude/profile-preferences.md`](../claude/profile-preferences.md).
+- Profile preferences: paste from [`../claude/profile-preferences.md`](../claude/profile-preferences.md). Paste again on **both** accounts whenever that file changes: nothing syncs it.
 - Memory: optional. My long-term memory is Goldfish plus the repos.
 
 ## 5. Projects

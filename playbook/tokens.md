@@ -9,8 +9,37 @@ On a subscription the limit is the weekly cap, not money. Everything here is abo
 3. **Turn off MCP servers a repo doesn't need:** `/mcp` › disable. Each one loads its tool schemas into every session.
 4. **Keep `CLAUDE.md` / `AGENTS.md` short:** pointers, not content. `/doctor` flags bloat.
 5. **Knowledge graph instead of exploration** ([plugin](../plugins/knowledge-graph/)): the agent reads a 2k-token map, not the codebase.
-6. **Haiku for bulk subagents, Opus for thinking.** Don't let Opus read 30 papers itself.
+6. **Cheapest model that can do the job.** Haiku for bulk reading, Sonnet for look-ups and mechanical work, Opus for building, Fable to orchestrate and check. Neither Fable nor Opus should read 30 papers itself.
 7. **Never dump big files.** Ask for `grep`, `tail` or `jq` extracts.
+8. **Set the model and the effort on every subagent call.** An agent with no model set inherits the costly one.
+9. **Keep the orchestrator's turns short.** It runs on the costly model, so it delegates the reading and gets reports back.
+10. **Start independent agents in one message,** so they run in parallel.
+11. **Compile only during a build, then one test round at the end,** when I say so. Automatic testing burned tokens on work that was still changing.
+12. **Verify in batches.** One checker for several finished pieces reads the rules around the code once.
+13. **One long agent run beats several short resumes.** A resumed agent re-reads its context.
+14. **Testers return contact sheets** (many screenshots tiled into one image), so the orchestrator opens two images, not forty.
+
+What real runs cost, by type of work: [orchestration.md](orchestration.md#costs-observed).
+
+## Terminal efficiency rules
+
+For every agent that runs shell commands. The `rtk` forms assume [rtk](https://github.com/rtk-ai/rtk) is installed; without it, use the plain command with the same limits.
+
+1. Never recursively list an entire repository using `ls -R`, `ls -laR`, or `tree` without a specific reason.
+2. Use `rtk ls` for directory exploration, and restrict exploration to the relevant subdirectory.
+3. Use `rtk find` to locate files by name instead of recursively listing directories.
+4. Use `rtk grep` with specific patterns and directories. Avoid searching the entire repository unless necessary.
+5. Exclude `node_modules`, `.git`, `dist`, `build`, `.next`, virtual environments, caches, and generated datasets from searches.
+6. Never dump entire large files when only a section is required. Use targeted line ranges.
+7. For JSON, CSV, logs and large datasets, return schemas, summaries, counts and relevant samples instead of full contents.
+8. For test runs, report failures and relevant error context rather than dumping every passing test.
+9. For Git, prefer concise status, diff statistics and targeted diffs.
+10. Reuse previously discovered repository structure and file paths instead of rediscovering them repeatedly.
+11. When output is truncated, retrieve only the missing section rather than repeating the entire command.
+12. Batch related terminal operations when doing so does not compromise error handling or clarity.
+13. Some tools print long hints to the error stream on every call. In scripts, send that stream to a file and read it only when the exit code is not 0, so real errors are not lost.
+
+The objective is to minimise unnecessary terminal output without sacrificing debugging accuracy.
 
 ## Tools (installed; measure them)
 

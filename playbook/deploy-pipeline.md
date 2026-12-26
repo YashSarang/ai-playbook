@@ -4,7 +4,7 @@ How my websites get from a push to a running container, what each part needs, an
 
 Checked on 2026-12-24 against the shared workflows at commit `33d9aac` (2025-11-21). If that repo has changed since, reread it before trusting this page: see [Assumptions to review](#assumptions-to-review).
 
-`<org>` on this page is my GitHub organisation.
+`<org>` on this page is my GitHub organisation. Before a large merge, or one that migrates a database, go through [Before the merge that deploys](landing-and-docs.md#before-the-merge-that-deploys).
 
 ## The shape
 

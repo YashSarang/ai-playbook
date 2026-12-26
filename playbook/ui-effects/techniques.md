@@ -1,6 +1,6 @@
 # Technique reference
 
-How each technique works, where to learn it, what it needs and what to show when it cannot run. 76 techniques, looked up on 2026-12-25. Ideas that use them are in [ideas.md](ideas.md); the ones already on my sites are in [catalog.md](catalog.md) and [catalog-motion.md](catalog-motion.md).
+How each technique works, where to learn it, what it needs and what to show when it cannot run. 82 techniques, looked up on 2026-12-25. Ideas that use them are in [ideas.md](ideas.md); the ones already on my sites are in [catalog.md](catalog.md) and [catalog-motion.md](catalog-motion.md).
 
 **How sure this is**
 - **Link:** "opened" means the page loaded and its title matched, not that it was read in full. "read" means it was read as text. "listed there, not read" means the page that lists the post was opened, but not the post. No demo was watched or run.
@@ -686,6 +686,61 @@ A contact form with no server opens `mailto:` with the message in the address, a
 - **Risk:** 1900 is a margin under a commonly quoted 2000, not a tested limit. Encoding can make text several times longer. If copying fails, use the full link. No real mail app was tried
 - **Fallback:** a "Copy message" button and the plain address
 - **I built one:** on Studio's contact form
+
+## Scenes driven by data
+
+From the Exchange demo and the research before it. Links were read on 2026-12-25 through a tool that summarises pages, so check the wording before quoting.
+
+### 77. Many colours from one dial
+A whole sky follows one number. Register the colours with `@property`, put them in the key frames of a paused animation, and choose the moment with a negative `animation-delay`.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property (read)
+- **Library:** none needed
+- **Support:** `@property` works across current browsers since July 2024 (same page). Tried in Chrome only
+- **Risk:** A site-wide reduced-motion rule that shortens animations breaks it, so exempt it. A line that changes from light to dark meets its background on the way: jump instead
+- **Fallback:** the registered first values, one still light
+- **I built one:** [light of the simulated hour](catalog.md#light-of-the-simulated-hour)
+
+### 78. Hash in the browser
+A visitor can check a record without trusting the page's own sum. Encode the exact text as UTF-8 and call `crypto.subtle.digest("SHA-256", bytes)`.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest (read)
+- **Library:** none needed. It offers SHA-1, SHA-256, SHA-384 and SHA-512
+- **Support:** only on `https` and `localhost`
+- **Risk:** The bytes must be identical, so fix the record's format. If one party supplies the record and the hash, a match proves nothing about that party
+- **Fallback:** a small SHA-256 of your own; say that it is not an independent check
+- **I built one:** [check this yourself](catalog-motion.md#check-this-yourself-a-seal-the-browser-recomputes)
+
+### 79. One picture becomes another in stages
+Two experiments found that animating the change from one chart to another can help people read it. Let things keep their identity, and work in stages: move out, rearrange, move in.
+- **Link:** https://idl.uw.edu/papers/animated-transitions (read). In virtual reality, users preferred a map that turns into a bar chart over two views side by side: https://arxiv.org/abs/2006.14120 (read)
+- **Library:** none needed
+- **Support:** all
+- **Risk:** Keeping identity can reveal who is who. Keep the total near a second (judgement)
+- **Fallback:** show the end state
+- **I built one:** [row that sorts itself into the order book](catalog.md#row-that-sorts-itself-into-the-order-book)
+
+### 80. Isometric SVG
+Flat drawings stand up as blocks without 3D. The transform is `rotate(30)`, `skewX(-30)` and `scale(1, 0.8602)`. Work out what stands behind what, and draw that first.
+- **Link:** https://dev.to/geliogabalus (post on isometric diagrams with SVG; read)
+- **Library:** none needed
+- **Support:** all (not looked up)
+- **Risk:** Blocks hide each other and heights are hard to compare. For quantities use a front view (judgement)
+- **Fallback:** the flat drawing
+
+### 81. Curves that do not overshoot
+A smooth line through data can bulge past the real values. A monotone spline never goes above or below its neighbours.
+- **Link:** https://github.com/benjitaylor/liveline (read; a small live line chart that uses them)
+- **Library:** liveline 0.0.7 MIT, 22 KB without React. Before 1.0, so pin it
+- **Support:** canvas or SVG: all (not looked up)
+- **Risk:** Smoothing still suggests values between readings
+- **Fallback:** straight lines, as the Exchange demo has
+
+### 82. Check a font's glyphs before choosing it
+A missing currency sign falls back to another font in the middle of a price. Open the font file and look for the sign and for figures of equal width (`tnum`).
+- **Link:** https://github.com/google/fonts (read; the font files)
+- **Library:** none needed
+- **Support:** test only
+- **Risk:** Of eleven files checked, three had no ₹: Martian Mono, Kalnia and Tektur. A subset can also drop a sign the full file has (judgement)
+- **Fallback:** the currency code in letters
 
 ## Testing motion in headless Chrome
 
