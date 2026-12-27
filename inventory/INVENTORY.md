@@ -55,14 +55,14 @@ Work-project context (NitiCover) lives in its own private repo with its own plug
 ## 2. Claude Code (terminal) — v2.1.352
 
 **Settings** (`claude/captured/settings.json`; `scripts/merge-settings.py` restores them):
-model `opus` · permissions `auto` · theme dark · auto-compact window 1M tokens for every model · push notifications on · ponytail options `ledger: true, sendNames: true`.
+model `opus` · permissions `auto` · theme dark · auto-compact window 1M per model, capped by `env.CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000` · `env.CLAUDE_CODE_SUBAGENT_MODEL=opus` · caveman off for subagents (`env.CAVEMAN_SUBAGENT_MATCHER`) · status line `claude/statusline.sh` · push notifications on · ponytail options `ledger: true, sendNames: true`.
 
 **Plugins**
 | Plugin | Version | State | What it does |
 |---|---|---|---|
 | caveman@caveman | 5.1.0 | on | Terse answers, ~65–75% fewer output tokens (JuliusBrussee/caveman) |
 | ponytail@ponytail | 5.4.0 | on | Simplest code that works; needs `node` (DietrichGebert/ponytail) |
-| context7@claude-plugins-official | — | on | Up-to-date library docs via MCP (needs sign-in) |
+| context7@claude-plugins-official | — | **off** | Up-to-date library docs via MCP (needs sign-in). Unused in 15 days of logs, 2026-12-27 |
 | frontend-design@claude-plugins-official | 1.1.1 | on | Distinctive UI design guidance |
 | skill-creator@claude-plugins-official | — | on | Create and test skills |
 | claude-md-management@claude-plugins-official | 1.0.0 | on | Keep CLAUDE.md files tidy |
@@ -78,9 +78,9 @@ Marketplaces: claude-plugins-official, caveman, ponytail, plus this repo (`ai-pl
 | Hook | From |
 |---|---|
 | PreToolUse Bash, Read → `rtk hook claude` | `rtk init -g --agent claude` |
-| PreToolUse Grep/Glob/Bash, PostToolUse Read, SessionStart (startup, resume, clear, compact), SubagentStart → `codebase-memory-mcp` | codebase-memory-mcp installer |
+| codebase-memory-mcp hooks (PreToolUse, PostToolUse, SessionStart, SubagentStart) | Removed 2026-12-27: no project was indexed. Its installer adds them again |
 
-**Memory files**: `~/.claude/CLAUDE.md` contains only `@RTK.md`. `RTK.md` (from rtk 1.3.0) tells Claude output is condensed, to use `rtk bypass <cmd>` only when output is unusable, and offers `rtk bulk-read` / `rtk code-write` to hand work to a cheaper model.
+**Memory files**: `~/.claude/CLAUDE.md` holds `@RTK.md` and a five-line "My rules" block that outranks plugins and skills. `RTK.md` is my own wording (output is condensed; `rtk bypass <cmd>` for exact output; empty output is not "no difference"); `install.sh` puts it back after `rtk init`. The synced claude.ai plugin `superpowers` is off (`"superpowers@synced": false`).
 
 **MCP servers (user scope)**
 | Server | Type | Re-install |

@@ -45,10 +45,29 @@ The objective is to minimise unnecessary terminal output without sacrificing deb
 
 | Tool | What it does | How to measure |
 |---|---|---|
-| [rtk](https://github.com/rtk-ai/rtk) | A hook that condenses shell and read output before the model sees it. Can hand bulk reads to a cheaper model | `rtk gain` |
-| [caveman](https://github.com/JuliusBrussee/caveman) | Terse replies with less filler (claims ~65–75% fewer *output* tokens; output is a small share of total spend) | Compare `/cost` or usage on similar tasks with it on and off |
+| [rtk](https://github.com/rtk-ai/rtk) | A hook that condenses shell and read output before the model sees it. Keep the pipeline on `rtk:default`: the `delegate-reads` pipeline blocks file reads and sends large files to another provider | `rtk gain` |
+| [caveman](https://github.com/JuliusBrussee/caveman) | Terse replies with less filler (claims ~65–75% fewer *output* tokens; output is a small share of total spend). Off for subagents: their reports must be complete | Compare `/cost` or usage on similar tasks with it on and off |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | "Lazy senior dev": smallest change that solves the task. Needs Node for its hooks | `/ponytail-gain` |
-| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | A code knowledge graph. The agent queries symbols instead of grepping and reading files | Fewer Read calls per task |
+| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | A code knowledge graph. The agent queries symbols instead of grepping and reading files. Worth its hooks only in a repo that is indexed; otherwise remove them | Fewer Read calls per task |
+
+## What 15 days of logs showed (2026-12-27)
+
+Measured from the session logs of both accounts, priced at list price. Measure again before trusting any of it on another setup.
+
+| Finding | Share of cost | What to do |
+|---|---|---|
+| Subagents | 82% | The model and the brief of each agent decide the bill, not the main session |
+| The strongest model used as a subagent | 27% | Set `CLAUDE_CODE_SUBAGENT_MODEL=opus` as the default. A model named on the call or in the agent definition still wins |
+| Cache rebuilt after a wait of more than 5 minutes | 12% | A subagent's cache lasts 5 minutes (the main session's 1 hour). A subagent never sleeps or polls: it starts the job and returns |
+| Fixed cost of starting one subagent | 43–47k tokens each | Fewer, longer agents. Do a handful of tool calls yourself |
+| rtk | saved 0.4% | It also refused 378 calls and returned nothing for `git diff --no-index`. Exclude `cat`, `head`, `tail`, `git diff --no-index`, `git log -1`, and never read empty output as "no difference" |
+| caveman | can touch about 1% | Output is a small share. Keep it for reading comfort, not for cost |
+
+- A long main session re-sends its whole context on every request. Set `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (a token count, 100000 or more) so it compacts earlier; subagents follow it too.
+- A plugin or hook that was not used in two weeks is switched off. Each one adds text to every session and every subagent. A synced claude.ai plugin is switched off with `"<name>@synced": false` in `enabledPlugins`.
+- Two rule sets that disagree cost more than either. Put your own short rules in `~/.claude/CLAUDE.md` and say they outrank plugins and skills.
+- A status line shows model, effort, context in use, session cost and both limits at all times: [`claude/statusline.sh`](../claude/statusline.sh).
+- Check a setting in the official documentation before you rely on it; names and precedence change between versions.
 
 ## Watching limits
 

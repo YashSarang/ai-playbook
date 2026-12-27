@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- Token audit of both accounts (15 days of logs). `playbook/tokens.md`: new section with what was measured and what to do; tools table corrected (rtk on its default pipeline, caveman off for subagents, codebase-memory-mcp only where a repo is indexed).
+- `claude/captured/`: settings now set the default subagent model, an earlier compact window and a status line; context7 and the synced superpowers plugin off; codebase-memory-mcp hooks removed; `CLAUDE.md` has a short rules block; `RTK.md` reworded. New `claude/statusline.sh`; `scripts/install.sh` installs it and restores `RTK.md`. `inventory/INVENTORY.md` follows.
 - `AGENTS.md`: five standing rules added (optimise in everything, documentation in its own folder, skills and docs at the real state, tech watch, feed lessons back here).
 - `claude/profile-preferences.md`: brought back in sync with that section; it also lacked the 2026-12-25 lines. `restore/claude-account.md`: paste it again on both accounts when it changes.
 - New `playbook/landing-and-docs.md`: checks before a merge that deploys, upgrade rehearsal, stacked pull requests, documentation, skills and agent files.

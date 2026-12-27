@@ -6,19 +6,6 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Grep|Glob|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      },
-      {
         "matcher": "Bash|Read",
         "hooks": [
           {
@@ -27,94 +14,10 @@
           }
         ]
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Read|mcp__.*codebase-memory-mcp__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "startup",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/codebase-memory-mcp",
-            "args": [
-              "hook-augment"
-            ],
-            "timeout": 5
-          }
-        ]
-      }
     ]
   },
   "enabledPlugins": {
-    "context7@claude-plugins-official": true,
+    "context7@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
@@ -123,7 +26,8 @@
     "github@claude-plugins-official": false,
     "playwright@claude-plugins-official": false,
     "caveman@caveman": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "superpowers@synced": false
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -187,5 +91,14 @@
   },
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "env": {
+    "CAVEMAN_SUBAGENT_MATCHER": "^none$",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "opus",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.local/bin/claude-statusline.sh"
+  }
 }

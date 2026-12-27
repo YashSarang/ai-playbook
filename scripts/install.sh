@@ -140,7 +140,11 @@ C="$HOME/.claude"; CL="$REPO/claude/captured"
 if ask; then
   mkdir -p "$C"
   [ -f "$CL/CLAUDE.md" ] && [ ! -f "$C/CLAUDE.md" ] && cp "$CL/CLAUDE.md" "$C/CLAUDE.md" && echo "   CLAUDE.md restored"
-  # Model, permissions, theme, auto-compact window, plugin options; never hooks or <redacted> values
+  # rtk init writes its own RTK.md, which calls condensed output complete; mine says when to bypass
+  [ -f "$CL/RTK.md" ] && [ -f "$C/RTK.md" ] && cp "$CL/RTK.md" "$C/RTK.md" && echo "   RTK.md set to my wording"
+  SL="$HOME/.local/bin/claude-statusline.sh"   # the status line in the saved settings calls this; needs jq
+  [ -f "$SL" ] || { mkdir -p "$HOME/.local/bin" && cp "$REPO/claude/statusline.sh" "$SL" && chmod +x "$SL" && echo "   status line script installed"; }
+  # Model, permissions, theme, env (subagent model, compact window), status line, plugin options; never hooks or <redacted> values
   python3 "$REPO/scripts/merge-settings.py"
 fi
 
